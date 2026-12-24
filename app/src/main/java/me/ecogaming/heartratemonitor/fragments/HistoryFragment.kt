@@ -2,22 +2,15 @@ package me.ecogaming.heartratemonitor.fragments
 
 import android.os.Bundle
 import android.view.LayoutInflater
-import android.view.Menu
-import android.view.MenuInflater
-import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.edit
 import androidx.core.os.bundleOf
-import androidx.core.view.MenuHost
-import androidx.core.view.MenuProvider
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.preference.PreferenceManager
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.transition.MaterialFadeThrough
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
@@ -65,26 +58,6 @@ class HistoryFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
-        val menuHost: MenuHost = requireActivity()
-        menuHost.addMenuProvider(
-            object : MenuProvider {
-                override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
-                    menuInflater.inflate(R.menu.menu_history, menu)
-                }
-
-                override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
-                    return when (menuItem.itemId) {
-                        R.id.action_clear_history -> {
-                            clearHistory()
-                            true
-                        }
-                        else -> false
-                    }
-                }
-            },
-            viewLifecycleOwner, Lifecycle.State.RESUMED
-        )
 
         binding.listHistory.adapter = adapter
         binding.listHistory.itemAnimator = null
@@ -135,17 +108,5 @@ class HistoryFragment : Fragment() {
                 HistoryChartsFragment.ARG_TITLE to getString(if (stress) R.string.stress_view else R.string.heart_rate)
             )
         )
-    }
-
-    private fun clearHistory() {
-        MaterialAlertDialogBuilder(requireContext())
-            .setTitle(R.string.clear_history)
-            .setMessage(R.string.clear_history_dialog_message)
-            .setPositiveButton(R.string.clear_history) { _, _ ->
-                heartRateHistory.clearList()
-                stressHistory.clearList()
-            }
-            .setNegativeButton(R.string.cancel, null)
-            .show()
     }
 }

@@ -5,34 +5,30 @@
     android:id="@+id/nav_graph"
     app:startDestination="@id/homeFragment">
 
+    <action
+        android:id="@+id/action_global_settingsFragment"
+        app:destination="@id/settingsFragment"
+        app:launchSingleTop="true" />
+
     <fragment
         android:id="@+id/homeFragment"
         android:name="me.ecogaming.heartratemonitor.fragments.HomeFragment"
-        android:label="@string/app_name"
+        android:label="@string/heart_rate"
         tools:layout="@layout/fragment_home" >
-        <action
-            android:id="@+id/action_homeFragment_to_aboutFragment"
-            app:destination="@id/aboutFragment" />
-        <action
-            android:id="@+id/action_homeFragment_to_settingsFragment"
-            app:destination="@id/settingsFragment" />
     </fragment>
     <fragment
         android:id="@+id/aboutFragment"
         android:name="me.ecogaming.heartratemonitor.fragments.AboutFragment"
         android:label="@string/about_view"
         tools:layout="@layout/fragment_about" >
-        <action
-            android:id="@+id/action_aboutFragment_to_homeFragment"
-            app:destination="@id/homeFragment" />
     </fragment>
     <fragment
         android:id="@+id/settingsFragment"
         android:name="me.ecogaming.heartratemonitor.fragments.SettingsFragment"
         android:label="@string/settings_view" >
         <action
-            android:id="@+id/action_settingsFragment_to_homeFragment"
-            app:destination="@id/homeFragment" />
+            android:id="@+id/action_settingsFragment_to_aboutFragment"
+            app:destination="@id/aboutFragment" />
     </fragment>
     <fragment
         android:id="@+id/historyFragment"

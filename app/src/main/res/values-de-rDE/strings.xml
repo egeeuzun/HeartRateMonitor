@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="text_heart_rate_idle">Knopf drücken um Messen zu beginnen</string>
+    <string name="text_heart_rate_idle">Finger auf den Sensor legen und Messen drücken</string>
     <string name="button_measure_heart_rate">Messen</string>
     <string name="button_measure_heart_rate_stop">Messen beenden</string>
     <string name="body_sensors_permission_dialog_go_to_settings">Einstellungen öffnen</string>
@@ -17,14 +17,13 @@
     <string name="body_sensors_permission_dialog_title">Körpersensoren Berechtigung erforderlich</string>
     <string name="body_sensors_permission_dialog_message">Die Körpersensoren Berechtigung ist erforderlich. Bitte die Berechtigung in den App Einstellungen erlauben.</string>
     <string name="history_view">Verlauf</string>
-    <string name="home_view">Startseite</string>
     <string name="settings_history">Verlauf</string>
     <string name="save_history">Verlauf speichern</string>
     <string name="clear_history">Verlauf löschen</string>
     <string name="clear_history_dialog_message">Gesamten Verlauf löschen?</string>
 
     <string name="stress_view">Stress</string>
-    <string name="stress_idle">Ruhig sitzen, entspannen und Knopf drücken um Stress zu messen</string>
+    <string name="stress_idle">Ruhig sitzen, entspannen und Messen drücken</string>
     <string name="stress_measuring">Messung dauert eine Minute. Finger auf dem Sensor lassen, nicht bewegen oder sprechen.</string>
     <string name="stress_poor_signal">Das Signal war zu schwach oder unregelmäßig. Den Sensor mit leichtem, gleichmäßigem Druck abdecken und erneut versuchen. Es wurde nichts gespeichert.</string>
     <string name="stress_no_data">Dieses Handy gibt der App keinen Zugriff auf die Sensor-Rohdaten, die für die Stressmessung nötig sind.</string>
@@ -79,4 +78,6 @@
     <string name="history_saving_turn_on">Einschalten</string>
     <string name="heart_rate_not_detected">Es wurde kein Puls erkannt und nichts gespeichert. Versuche es erneut und lass den Finger auf dem Sensor.</string>
     <string name="saving_failed">Die Messung konnte nicht gespeichert werden.</string>
+    <string name="app_name">Puls</string>
+    <string name="about_description">Misst Puls und Stress mit dem Pulssensor deines Handys. Alle Messungen bleiben auf deinem Handy.\n\nFunktioniert mit Handys, die einen eingebauten Pulssensor haben, z. B. Samsung Galaxy S7, S8, S9 und S10.\n\nBasiert auf HeartRateMonitor von Eco-Gaming, lizenziert unter GPL-3.0.\n\nhttps://github.com/Eco-Gaming/HeartRateMonitor</string>
 </resources>

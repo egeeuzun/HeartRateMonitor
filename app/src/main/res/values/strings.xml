@@ -1,11 +1,10 @@
 <resources>
-    <string name="app_name" translatable="false">HeartRateMonitor</string>
+    <string name="app_name">Pulse</string>
     <string name="about_view">About</string>
     <string name="settings_view">Settings</string>
-    <string name="home_view">Home</string>
     <string name="history_view">History</string>
 
-    <string name="text_heart_rate_idle">Press button to start measuring</string>
+    <string name="text_heart_rate_idle">Put your finger on the sensor and press Measure</string>
     <string name="text_heart_rate" translatable="false">%1$s bpm</string>
     <string name="button_measure_heart_rate">Measure</string>
     <string name="button_measure_heart_rate_stop">Stop measuring</string>
@@ -15,7 +14,7 @@
     <string name="body_sensors_permission_dialog_go_to_settings">Go to Settings</string>
     <string name="cancel">Cancel</string>
 
-    <string name="about_description" translatable="false">This is a very simple Android app to measure your heart rate, using your phone\'s heart rate sensor. Optionally, it can also save measurements to an internal database.\n\nI mainly made this app because I wanted to get readings from the sensor without using Samsung Health. It should work with all phones that have an integrated heart rate sensor like the Samsung Galaxy S7, S8, S9, S10 and more.\n\nThis app is **unmaintained**, as I sadly no longer use a phone with a heart rate sensor. It is a very basic app, so it should still work fine for a long time.\n\nThis app is licensed under GPL-3.0.\n\nSource code:\nhttps://github.com/Eco-Gaming/HeartRateMonitor</string>
+    <string name="about_description">Measures your heart rate and stress with the heart rate sensor of your phone. All measurements stay on your phone.\n\nIt works with phones that have an integrated heart rate sensor, like the Samsung Galaxy S7, S8, S9 and S10.\n\nBased on HeartRateMonitor by Eco-Gaming, licensed under GPL-3.0.\n\nhttps://github.com/Eco-Gaming/HeartRateMonitor</string>
 
     <string name="settings_appearance">Appearance</string>
     <string name="settings_theme">Theme</string>
@@ -32,7 +31,7 @@
 
 
     <string name="stress_view">Stress</string>
-    <string name="stress_idle">Sit still, relax and press the button to measure your stress</string>
+    <string name="stress_idle">Sit still, relax and press Measure</string>
     <string name="stress_measuring">Measuring for one minute. Keep your finger on the sensor, do not move or talk.</string>
     <string name="stress_poor_signal">The signal was too weak or irregular. Cover the sensor with light, steady pressure and try again. Nothing was saved.</string>
     <string name="stress_no_data">Your phone does not give this app access to the raw sensor data required to measure stress.</string>

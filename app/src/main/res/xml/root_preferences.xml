@@ -41,6 +41,11 @@
             app:key="pref_save_history"
             app:title="@string/save_history" />
 
+        <Preference
+            app:iconSpaceReserved="false"
+            app:key="clear_history"
+            app:title="@string/clear_history" />
+
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -70,6 +75,15 @@
             app:key="pref_sex"
             app:title="@string/settings_sex"
             app:useSimpleSummaryProvider="true" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory app:iconSpaceReserved="false">
+
+        <Preference
+            app:iconSpaceReserved="false"
+            app:key="about"
+            app:title="@string/about_view" />
 
     </PreferenceCategory>
 
