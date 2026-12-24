@@ -50,6 +50,7 @@ class MainActivity : AppCompatActivity() {
         appBarConfiguration = AppBarConfiguration(
             setOf(
                 R.id.homeFragment,
+                R.id.stressFragment,
                 R.id.historyFragment,
             )
         )

@@ -39,4 +39,9 @@
         android:name="me.ecogaming.heartratemonitor.fragments.HistoryFragment"
         android:label="@string/history_view"
         tools:layout="@layout/fragment_history" />
+    <fragment
+        android:id="@+id/stressFragment"
+        android:name="me.ecogaming.heartratemonitor.fragments.StressFragment"
+        android:label="@string/stress_view"
+        tools:layout="@layout/fragment_stress" />
 </navigation>

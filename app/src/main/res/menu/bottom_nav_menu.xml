@@ -4,6 +4,10 @@
         android:title="@string/home_view"
         android:icon="@drawable/ic_home"/>
 
+    <item android:id="@+id/stressFragment"
+        android:title="@string/stress_view"
+        android:icon="@drawable/ic_stress"/>
+
     <item android:id="@+id/historyFragment"
         android:title="@string/history_view"
         android:icon="@drawable/ic_history"/>

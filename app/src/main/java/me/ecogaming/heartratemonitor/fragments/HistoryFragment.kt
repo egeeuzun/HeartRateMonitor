@@ -15,7 +15,10 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import me.ecogaming.heartratemonitor.R
 import me.ecogaming.heartratemonitor.database.HeartRateHistory
+import me.ecogaming.heartratemonitor.database.StressHistory
 import me.ecogaming.heartratemonitor.databinding.FragmentHistoryBinding
+import me.ecogaming.heartratemonitor.stress.StressLevel
+import java.text.DateFormat
 
 class HistoryFragment : Fragment() {
 
@@ -26,6 +29,7 @@ class HistoryFragment : Fragment() {
     private val binding get() = _binding!!
 
     private lateinit var heartRateHistory: HeartRateHistory
+    private lateinit var stressHistory: StressHistory
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -33,6 +37,7 @@ class HistoryFragment : Fragment() {
     ): View {
 
         heartRateHistory = HeartRateHistory(requireContext())
+        stressHistory = StressHistory(requireContext())
 
         _binding = FragmentHistoryBinding.inflate(inflater, container, false)
         return binding.root
@@ -63,17 +68,27 @@ class HistoryFragment : Fragment() {
         )
 
         binding.buttonShowLastEntry.setOnClickListener {
-            val entries = heartRateHistory.queryList()
-            if (entries.size > 0) {
-                val entriesString = entries.joinToString("\n") { it.toString() }
-                val builder: AlertDialog.Builder = AlertDialog.Builder(requireContext())
-                builder.setTitle(R.string.alert_dialog_recent_measurements)
-                    .setMessage(entriesString)
-                    .setNegativeButton(R.string.alert_dialog_close, null)
-                    .show()
-            } else {
-                Toast.makeText(requireContext(), R.string.history_no_entries, Toast.LENGTH_SHORT).show()
-            }
+            showEntries(heartRateHistory.queryList().map { it.toString() })
+        }
+
+        binding.buttonShowStressHistory.setOnClickListener {
+            val format = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT)
+            showEntries(stressHistory.queryList().map {
+                val level = getString(StressFragment.stressLevelName(StressLevel.of(it.score)))
+                "${format.format(it.dateTime)} - $level (${it.score}/100)"
+            })
+        }
+    }
+
+    private fun showEntries(entries: List<String>) {
+        if (entries.isNotEmpty()) {
+            val builder: AlertDialog.Builder = AlertDialog.Builder(requireContext())
+            builder.setTitle(R.string.alert_dialog_recent_measurements)
+                .setMessage(entries.joinToString("\n"))
+                .setNegativeButton(R.string.alert_dialog_close, null)
+                .show()
+        } else {
+            Toast.makeText(requireContext(), R.string.history_no_entries, Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -88,6 +103,7 @@ class HistoryFragment : Fragment() {
             .setMessage(R.string.clear_history_dialog_message)
             .setPositiveButton(R.string.clear_history) { _, _ ->
                 heartRateHistory.clearList()
+                stressHistory.clearList()
             }
             .setNegativeButton(R.string.cancel, null)
             .show()

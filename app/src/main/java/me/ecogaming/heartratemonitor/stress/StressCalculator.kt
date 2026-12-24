@@ -1,0 +1,98 @@
+package me.ecogaming.heartratemonitor.stress
+
+import kotlin.math.abs
+import kotlin.math.ln
+import kotlin.math.roundToInt
+import kotlin.math.sqrt
+
+enum class StressLevel {
+    LOW, MEDIUM, HIGH;
+
+    companion object {
+        fun of(score: Int) = when {
+            score < 34 -> LOW
+            score < 67 -> MEDIUM
+            else -> HIGH
+        }
+    }
+}
+
+/**
+ * @param score 0 (relaxed) to 100 (stressed)
+ * @param rmssd heart rate variability in ms
+ */
+data class StressResult(val score: Int, val rmssd: Double, val heartRate: Int)
+
+/**
+ * Estimates stress from heart rate variability: the less the time between beats varies, the higher
+ * the stress. Samsung's own formula is not public, so scores are not comparable to Samsung Health.
+ */
+object StressCalculator {
+
+    private const val MIN_INTERVAL_MS = 300.0
+    private const val MAX_INTERVAL_MS = 2000.0
+    private const val MAX_DEVIATION = 0.2
+    private const val MEDIAN_RADIUS = 3
+    private const val MIN_INTERVALS = 25
+    private const val MIN_VALID_RATIO = 0.8
+
+    // Heuristic range covering typical short-term RMSSD values of adults at rest
+    private const val RMSSD_STRESSED = 10.0
+    private const val RMSSD_RELAXED = 100.0
+
+    /** Returns null if the signal is too short or too noisy for a meaningful result. */
+    fun fromPpg(timesMs: DoubleArray, values: DoubleArray): StressResult? {
+        // The wrong polarity gives a less well-defined peak, which only adds variation
+        return listOf(false, true)
+            .mapNotNull { fromBeats(PpgBeatDetector.detect(timesMs, values, it)) }
+            .minByOrNull { it.rmssd }
+    }
+
+    /** @param segments beat times in ms, split wherever the recording was interrupted */
+    fun fromBeats(segments: List<DoubleArray>): StressResult? {
+        var total = 0
+        var validCount = 0
+        var validSum = 0.0
+        var squaredDifferences = 0.0
+        var differences = 0
+
+        for (beats in segments) {
+            if (beats.size < 2) continue
+            val intervals = DoubleArray(beats.size - 1) { beats[it + 1] - beats[it] }
+            val valid = BooleanArray(intervals.size) { isValid(intervals, it) }
+            total += intervals.size
+            for (i in intervals.indices) {
+                if (!valid[i]) continue
+                validCount++
+                validSum += intervals[i]
+                if (i > 0 && valid[i - 1]) {
+                    val difference = intervals[i] - intervals[i - 1]
+                    squaredDifferences += difference * difference
+                    differences++
+                }
+            }
+        }
+
+        if (validCount < MIN_INTERVALS || validCount < total * MIN_VALID_RATIO || differences == 0) {
+            return null
+        }
+        val rmssd = sqrt(squaredDifferences / differences)
+        return StressResult(score(rmssd), rmssd, (60000 / (validSum / validCount)).roundToInt())
+    }
+
+    fun score(rmssd: Double): Int {
+        if (rmssd <= RMSSD_STRESSED) return 100
+        val relaxation = ln(rmssd / RMSSD_STRESSED) / ln(RMSSD_RELAXED / RMSSD_STRESSED)
+        return ((1 - relaxation) * 100).roundToInt().coerceIn(0, 100)
+    }
+
+    /** Rejects missed or additional beats by comparing to the neighbouring intervals. */
+    private fun isValid(intervals: DoubleArray, i: Int): Boolean {
+        val interval = intervals[i]
+        if (interval < MIN_INTERVAL_MS || interval > MAX_INTERVAL_MS) return false
+        val from = maxOf(0, i - MEDIAN_RADIUS)
+        val to = minOf(intervals.size, i + MEDIAN_RADIUS + 1)
+        val median = intervals.copyOfRange(from, to).sorted()[(to - from) / 2]
+        return abs(interval - median) <= median * MAX_DEVIATION
+    }
+}

@@ -35,4 +35,18 @@
     <string name="alert_dialog_show_history">Show history</string>
     <string name="alert_dialog_recent_measurements">Recent measurements:</string>
     <string name="alert_dialog_close">Close</string>
+
+    <string name="stress_view">Stress</string>
+    <string name="show_stress_history">Show stress history</string>
+    <string name="stress_idle">Sit still, relax and press the button to measure your stress</string>
+    <string name="stress_measuring">Measuring for one minute. Keep your finger on the sensor, do not move or talk.</string>
+    <string name="stress_poor_signal">The signal was too weak or irregular. Cover the sensor with light, steady pressure and try again.</string>
+    <string name="stress_no_data">Your phone does not give this app access to the raw sensor data required to measure stress.</string>
+    <string name="stress_unsupported">Your phone does not offer a sensor that reports single heart beats, which is required to measure stress.</string>
+    <string name="stress_level_low">Low stress</string>
+    <string name="stress_level_medium">Medium stress</string>
+    <string name="stress_level_high">High stress</string>
+    <string name="stress_details">Stress: %1$d/100\nHeart rate variability (RMSSD): %2$d ms\nHeart rate: %3$d bpm</string>
+    <string name="stress_average">Your average: %1$d/100</string>
+    <string name="stress_disclaimer">This is a rough estimate based on heart rate variability, not a medical diagnosis. Results are not comparable to Samsung Health.</string>
 </resources>

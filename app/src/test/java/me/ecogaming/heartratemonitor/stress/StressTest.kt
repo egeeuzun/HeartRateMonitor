@@ -1,0 +1,115 @@
+package me.ecogaming.heartratemonitor.stress
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.util.Random
+import kotlin.math.PI
+import kotlin.math.exp
+import kotlin.math.sin
+import kotlin.math.sqrt
+
+class StressTest {
+
+    /** Beats with respiratory variation of the given amplitude and some randomness. */
+    private fun beats(meanMs: Double, variationMs: Double, durationMs: Double = 55_000.0): DoubleArray {
+        val random = Random(1)
+        val beats = arrayListOf(400.0)
+        while (beats.last() < durationMs) {
+            val t = beats.last()
+            beats.add(t + meanMs + variationMs * sin(2 * PI * t / 4000) + variationMs * 0.2 * random.nextGaussian())
+        }
+        return beats.toDoubleArray()
+    }
+
+    private fun rmssd(beats: DoubleArray): Double {
+        val rr = beats.toList().zipWithNext { a, b -> b - a }
+        return sqrt(rr.zipWithNext { a, b -> (b - a) * (b - a) }.average())
+    }
+
+    /** Pulse waves with dicrotic wave, baseline drift, noise and a large offset. */
+    private fun ppg(beats: DoubleArray, rateHz: Double, sign: Int = 1): Pair<DoubleArray, DoubleArray> {
+        val random = Random(2)
+        val times = DoubleArray((55 * rateHz).toInt()) { 1e8 + it * 1000 / rateHz + random.nextDouble() }
+        val values = DoubleArray(times.size) { i ->
+            val t = times[i] - 1e8
+            var v = 0.0
+            for (b in beats) {
+                if (t - b < -500 || t - b > 900) continue
+                v += exp(-((t - b) / 90).let { it * it }) + 0.35 * exp(-((t - b - 280) / 90).let { it * it })
+            }
+            100_000 + sign * 1000 * v + 800 * sin(2 * PI * t / 5000) + 15 * random.nextGaussian()
+        }
+        return times to values
+    }
+
+    @Test
+    fun recoversVariabilityFromPpg() {
+        for (rate in listOf(25.0, 50.0, 100.0)) for (sign in listOf(1, -1)) for (mean in listOf(550.0, 850.0, 1100.0)) {
+            for (variation in listOf(5.0, 20.0, 50.0)) {
+                val beats = beats(mean, variation)
+                val (times, values) = ppg(beats, rate, sign)
+                val result = StressCalculator.fromPpg(times, values)
+                val case = "rate=$rate sign=$sign mean=$mean variation=$variation true=${rmssd(beats)} got=$result"
+                assertNotNull(case, result)
+                assertEquals(case, 60000 / mean, result!!.heartRate.toDouble(), 2.0)
+                assertEquals(case, StressCalculator.score(rmssd(beats)).toDouble(), result.score.toDouble(), 12.0)
+            }
+        }
+    }
+
+    @Test
+    fun rejectsNoiseAndFlatSignal() {
+        val random = Random(3)
+        val times = DoubleArray(5500) { it * 10.0 }
+        assertNull(StressCalculator.fromPpg(times, DoubleArray(5500) { 1000.0 }))
+        assertNull(StressCalculator.fromPpg(times, DoubleArray(5500) { 1000 + 100 * random.nextGaussian() }))
+        assertNull(StressCalculator.fromPpg(DoubleArray(0), DoubleArray(0)))
+    }
+
+    @Test
+    fun toleratesGapsInTheRecording() {
+        val beats = beats(850.0, 20.0)
+        val (times, values) = ppg(beats, 100.0)
+        val keep = times.indices.filter { it !in 2000..2150 }
+        val result = StressCalculator.fromPpg(
+            keep.map { times[it] }.toDoubleArray(), keep.map { values[it] }.toDoubleArray()
+        )
+        assertEquals(StressCalculator.score(rmssd(beats)).toDouble(), result!!.score.toDouble(), 12.0)
+    }
+
+    @Test
+    fun ignoresMissedBeats() {
+        val beats = beats(850.0, 20.0)
+        val missing = beats.filterIndexed { i, _ -> i != 20 && i != 40 }.toDoubleArray()
+        assertEquals(rmssd(beats), StressCalculator.fromBeats(listOf(missing))!!.rmssd, 4.0)
+    }
+
+    @Test
+    fun requiresEnoughBeats() {
+        assertNull(StressCalculator.fromBeats(listOf(beats(850.0, 20.0, 15_000.0))))
+        assertNull(StressCalculator.fromBeats(emptyList()))
+    }
+
+    @Test
+    fun scoreDecreasesWithVariability() {
+        assertEquals(100, StressCalculator.score(0.0))
+        assertEquals(100, StressCalculator.score(10.0))
+        assertEquals(0, StressCalculator.score(150.0))
+        assertEquals(StressLevel.HIGH, StressLevel.of(StressCalculator.score(15.0)))
+        assertEquals(StressLevel.MEDIUM, StressLevel.of(StressCalculator.score(32.0)))
+        assertEquals(StressLevel.LOW, StressLevel.of(StressCalculator.score(70.0)))
+    }
+
+    @Test
+    fun findsRawSensorsByName() {
+        assertTrue(StressRecorder.isRawSensor("com.samsung.sensor.hrm_led_ir", "HRM LED IR"))
+        assertTrue(StressRecorder.isRawSensor(null, "PPG Sensor"))
+        assertFalse(StressRecorder.isRawSensor("android.sensor.heart_rate", "Heart Rate Sensor"))
+        assertFalse(StressRecorder.isRawSensor("android.sensor.light", "Light RGB IR"))
+        assertEquals(0, StressRecorder.rawSensorPriority("com.samsung.sensor.hrm_led_ir", null))
+    }
+}

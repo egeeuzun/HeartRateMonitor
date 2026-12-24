@@ -8,16 +8,23 @@ class Storage(context: Context): SQLiteOpenHelper(context, DATABASE_NAME, null, 
 
     companion object {
         private const val DATABASE_NAME = "database.db"
-        private const val DATABASE_VERSION = 1
+        private const val DATABASE_VERSION = 2
     }
 
 
     override fun onCreate(db: SQLiteDatabase) {
         // All the tables
         db.execSQL("CREATE TABLE IF NOT EXISTS heartRateHistory (id INTEGER PRIMARY KEY, dateTime DATETIME, heartRateValue INTEGER)")
+        createStressHistory(db)
+    }
+
+    private fun createStressHistory(db: SQLiteDatabase) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS stressHistory (id INTEGER PRIMARY KEY, timestamp INTEGER, score INTEGER, rmssd REAL, heartRate INTEGER)")
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        // nothing to do, filler because sqlite needs this function...
+        if (oldVersion < 2) {
+            createStressHistory(db)
+        }
     }
 }
