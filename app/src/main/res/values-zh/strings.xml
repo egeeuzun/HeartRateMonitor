@@ -44,7 +44,7 @@
     <string name="chart_selection">%1$s: %2$d</string>
     <string name="chart_selection_range">%1$s：平均 %2$d（%3$d–%4$d）</string>
     <string name="chart_description">此时段的测量图表</string>
-    <string name="stress_set_age">请在设置中选择年龄，以便与同类人群比较。</string>
+    <string name="stress_set_age">为获得更准确的结果，请在设置中选择年龄和性别。</string>
     <string name="settings_stress_summary">心率变异性会随年龄增长而下降。选择年龄段和性别后，将根据典型值评估您的压力，包括以往的测量结果。</string>
     <string name="settings_age">年龄段</string>
     <string name="settings_sex">性别</string>

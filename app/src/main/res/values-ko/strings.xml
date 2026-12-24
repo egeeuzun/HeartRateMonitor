@@ -44,7 +44,7 @@
     <string name="chart_selection">%1$s: %2$d</string>
     <string name="chart_selection_range">%1$s: 평균 %2$d (%3$d–%4$d)</string>
     <string name="chart_description">이 기간의 측정 결과 차트</string>
-    <string name="stress_set_age">비슷한 사람들과 비교하려면 설정에서 나이를 선택하세요.</string>
+    <string name="stress_set_age">더 정확한 결과를 얻으려면 설정에서 나이와 성별을 선택하세요.</string>
     <string name="settings_stress_summary">심박 변이도는 나이가 들수록 감소합니다. 연령대와 성별을 선택하면 이전 측정 결과를 포함해 일반적인 값과 비교하여 스트레스를 평가합니다.</string>
     <string name="settings_age">연령대</string>
     <string name="settings_sex">성별</string>

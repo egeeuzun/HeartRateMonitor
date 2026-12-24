@@ -44,7 +44,7 @@
     <string name="chart_selection">%1$s: %2$d</string>
     <string name="chart_selection_range">%1$s: promedio %2$d (%3$d–%4$d)</string>
     <string name="chart_description">Gráfico de las mediciones de este período</string>
-    <string name="stress_set_age">Indica tu edad en los ajustes para compararte con personas como tú.</string>
+    <string name="stress_set_age">Para un resultado más preciso, indica tu edad y sexo en los ajustes.</string>
     <string name="settings_stress_summary">La variabilidad de la frecuencia cardíaca disminuye con la edad. Si indicas tu grupo de edad y sexo, tu estrés se evalúa según valores típicos, también en mediciones anteriores.</string>
     <string name="settings_age">Grupo de edad</string>
     <string name="settings_sex">Sexo</string>

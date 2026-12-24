@@ -44,7 +44,7 @@
     <string name="chart_selection">%1$s: %2$d</string>
     <string name="chart_selection_range">%1$s：平均 %2$d（%3$d–%4$d）</string>
     <string name="chart_description">この期間の測定結果のグラフ</string>
-    <string name="stress_set_age">同じような人と比較するには、設定で年齢を選択してください。</string>
+    <string name="stress_set_age">より正確な結果を得るには、設定で年齢と性別を選択してください。</string>
     <string name="settings_stress_summary">心拍変動は年齢とともに低下します。年齢層と性別を選択すると、過去の測定も含め、ストレスが標準的な値と比較して評価されます。</string>
     <string name="settings_age">年齢層</string>
     <string name="settings_sex">性別</string>

@@ -44,7 +44,7 @@
     <string name="chart_selection">%1$s: %2$d</string>
     <string name="chart_selection_range">%1$s: المتوسط %2$d (%3$d–%4$d)</string>
     <string name="chart_description">رسم بياني لقياسات هذه الفترة</string>
-    <string name="stress_set_age">حدّد عمرك في الإعدادات للمقارنة بأشخاص مثلك.</string>
+    <string name="stress_set_age">للحصول على نتيجة أدق، حدّد عمرك وجنسك في الإعدادات.</string>
     <string name="settings_stress_summary">يقل تغيّر معدل ضربات القلب مع التقدم في العمر. عند تحديد فئتك العمرية وجنسك، يُقيَّم توترك مقارنةً بالقيم المعتادة، بما في ذلك القياسات السابقة.</string>
     <string name="settings_age">الفئة العمرية</string>
     <string name="settings_sex">الجنس</string>

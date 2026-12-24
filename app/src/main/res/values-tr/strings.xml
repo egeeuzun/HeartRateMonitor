@@ -44,7 +44,7 @@
     <string name="chart_selection">%1$s: %2$d</string>
     <string name="chart_selection_range">%1$s: ortalama %2$d (%3$d–%4$d)</string>
     <string name="chart_description">Bu dönemdeki ölçümlerin grafiği</string>
-    <string name="stress_set_age">Kendine benzer kişilerle karşılaştırmak için ayarlardan yaşını seç.</string>
+    <string name="stress_set_age">Daha iyi bir ölçüm için ayarlardan yaşını ve cinsiyetini gir.</string>
     <string name="settings_stress_summary">Kalp atış hızı değişkenliği yaşla azalır. Yaş grubunu ve cinsiyetini seçersen stresin, eski ölçümler dahil, tipik değerlere göre değerlendirilir.</string>
     <string name="settings_age">Yaş grubu</string>
     <string name="settings_sex">Cinsiyet</string>

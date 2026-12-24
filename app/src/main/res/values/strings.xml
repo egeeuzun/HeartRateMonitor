@@ -53,7 +53,7 @@
     <string name="chart_selection">%1$s: %2$d</string>
     <string name="chart_selection_range">%1$s: average %2$d (%3$d–%4$d)</string>
     <string name="chart_description">Chart of the measurements in this period</string>
-    <string name="stress_set_age">Set your age in the settings to compare with people like you.</string>
+    <string name="stress_set_age">For a more accurate result, set your age and sex in the settings.</string>
     <string name="settings_stress_summary">Heart rate variability declines with age. With your age group and sex, your stress is rated compared to typical values, also for past measurements.</string>
     <string name="settings_age">Age group</string>
     <string name="settings_sex">Sex</string>

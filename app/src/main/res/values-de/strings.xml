@@ -45,7 +45,7 @@
     <string name="chart_selection">%1$s: %2$d</string>
     <string name="chart_selection_range">%1$s: Durchschnitt %2$d (%3$d–%4$d)</string>
     <string name="chart_description">Diagramm der Messungen in diesem Zeitraum</string>
-    <string name="stress_set_age">Gib in den Einstellungen dein Alter an, um dich mit ähnlichen Personen zu vergleichen.</string>
+    <string name="stress_set_age">Gib für ein genaueres Ergebnis in den Einstellungen dein Alter und Geschlecht an.</string>
     <string name="settings_stress_summary">Die Herzfrequenzvariabilität sinkt mit dem Alter. Mit Altersgruppe und Geschlecht wird dein Stress im Vergleich zu typischen Werten bewertet, auch bei früheren Messungen.</string>
     <string name="settings_age">Altersgruppe</string>
     <string name="settings_sex">Geschlecht</string>
