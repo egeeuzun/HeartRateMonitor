@@ -130,9 +130,12 @@ class DayStripAdapter(
                 )
             }
             value?.let { value ->
-                // Both neighbours draw one half of the line between them
-                previous?.let { canvas.drawLine(0f, (y(it) + y(value)) / 2, center, y(value), linePaint) }
-                next?.let { canvas.drawLine(center, y(value), width.toFloat(), (y(it) + y(value)) / 2, linePaint) }
+                // Both neighbours draw one half of the line between them. The earlier day is on the
+                // right in right-to-left languages.
+                val isRtl = layoutDirection == LAYOUT_DIRECTION_RTL
+                val previousX = if (isRtl) width.toFloat() else 0f
+                previous?.let { canvas.drawLine(previousX, (y(it) + y(value)) / 2, center, y(value), linePaint) }
+                next?.let { canvas.drawLine(center, y(value), width - previousX, (y(it) + y(value)) / 2, linePaint) }
                 dotPaint.color = dotColor
                 canvas.drawCircle(center, y(value), (if (isSelected) 6 else 5) * density, dotPaint)
             }

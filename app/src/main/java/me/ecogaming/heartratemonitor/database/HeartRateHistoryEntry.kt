@@ -3,13 +3,16 @@ package me.ecogaming.heartratemonitor.database
 import android.annotation.SuppressLint
 import java.text.SimpleDateFormat
 import java.util.Date
+import java.util.Locale
 
 class HeartRateHistoryEntry(val dateTime: Date, val heartRateValue: Int) {
 
     companion object {
-        /** Creating a format is slow, so use the same one for several entries. */
-        @SuppressLint("SimpleDateFormat")
-        fun createFormat() = SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
+        /**
+         * Creating a format is slow, so use the same one for several entries. The stored text must
+         * not depend on the language, as some use other digits.
+         */
+        fun createFormat() = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US)
 
         fun createWithString(
             dateTimeString: String, heartRateValue: Int, format: SimpleDateFormat = createFormat()
@@ -19,11 +22,7 @@ class HeartRateHistoryEntry(val dateTime: Date, val heartRateValue: Int) {
         }
     }
 
-    @SuppressLint("SimpleDateFormat")
-    fun getDateTimeString(): String {
-        val format = SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
-        return format.format(dateTime)
-    }
+    fun getDateTimeString(): String = createFormat().format(dateTime)
 
     @SuppressLint("SimpleDateFormat")
     override fun toString(): String {

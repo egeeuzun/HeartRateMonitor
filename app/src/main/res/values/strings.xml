@@ -36,7 +36,7 @@
     <string name="stress_poor_signal">The signal was weak, nothing was saved. Place your finger fully on the sensor, keep it still and try again.</string>
     <string name="stress_no_data">Your phone does not give this app access to the raw sensor data required to measure stress.</string>
     <string name="stress_unsupported">Your phone does not offer a sensor that reports single heart beats, which is required to measure stress.</string>
-    <string name="stress_disclaimer">This is a rough estimate based on heart rate variability, not a medical diagnosis. Results are not comparable to Samsung Health.</string>
+    <string name="stress_disclaimer">The stress score is calculated from the pattern of your heartbeats.</string>
 
     <string name="heart_rate">Heart rate</string>
     <string name="range_day">Day</string>

@@ -28,7 +28,7 @@
     <string name="stress_poor_signal">Das Signal war schwach, es wurde nichts gespeichert. Den Finger ganz auf den Sensor legen, ruhig halten und erneut versuchen.</string>
     <string name="stress_no_data">Dieses Handy gibt der App keinen Zugriff auf die Sensor-Rohdaten, die für die Stressmessung nötig sind.</string>
     <string name="stress_unsupported">Dieses Handy hat keinen Sensor, der einzelne Herzschläge meldet. Dieser ist für die Stressmessung nötig.</string>
-    <string name="stress_disclaimer">Dies ist eine grobe Schätzung anhand der Herzfrequenzvariabilität, keine medizinische Diagnose. Die Ergebnisse sind nicht mit Samsung Health vergleichbar.</string>
+    <string name="stress_disclaimer">Der Stresswert wird aus dem Muster deiner Herzschläge berechnet.</string>
 
     <string name="heart_rate">Puls</string>
     <string name="range_day">Tag</string>
