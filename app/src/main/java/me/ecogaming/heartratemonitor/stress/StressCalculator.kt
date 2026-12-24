@@ -5,23 +5,16 @@ import kotlin.math.ln
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
-enum class StressLevel {
-    LOW, MEDIUM, HIGH;
+enum class StressLevel(val minScore: Int) {
+    LOW(0), MEDIUM(34), HIGH(67);
 
     companion object {
-        fun of(score: Int) = when {
-            score < 34 -> LOW
-            score < 67 -> MEDIUM
-            else -> HIGH
-        }
+        fun of(score: Int) = values().last { score >= it.minScore || it == LOW }
     }
 }
 
-/**
- * @param score 0 (relaxed) to 100 (stressed)
- * @param rmssd heart rate variability in ms
- */
-data class StressResult(val score: Int, val rmssd: Double, val heartRate: Int)
+/** @param rmssd heart rate variability in ms */
+data class StressResult(val rmssd: Double, val heartRate: Int)
 
 /**
  * Estimates stress from heart rate variability: the less the time between beats varies, the higher
@@ -77,10 +70,16 @@ object StressCalculator {
             return null
         }
         val rmssd = sqrt(squaredDifferences / differences)
-        return StressResult(score(rmssd), rmssd, (60000 / (validSum / validCount)).roundToInt())
+        return StressResult(rmssd, (60000 / (validSum / validCount)).roundToInt())
     }
 
-    fun score(rmssd: Double): Int {
+    /**
+     * Returns the stress score from 0 (relaxed) to 100 (stressed).
+     *
+     * @param norm values to compare to, or null to use a fixed range for all ages
+     */
+    fun score(rmssd: Double, norm: StressNorm? = null): Int {
+        if (norm != null) return norm.score(rmssd)
         if (rmssd <= RMSSD_STRESSED) return 100
         val relaxation = ln(rmssd / RMSSD_STRESSED) / ln(RMSSD_RELAXED / RMSSD_STRESSED)
         return ((1 - relaxation) * 100).roundToInt().coerceIn(0, 100)

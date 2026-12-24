@@ -30,14 +30,9 @@
     <string name="save_history">Save history</string>
     <string name="clear_history">Clear history</string>
     <string name="clear_history_dialog_message">Clear all history?</string>
-    <string name="history_no_entries">No entries yet!</string>
 
-    <string name="alert_dialog_show_history">Show history</string>
-    <string name="alert_dialog_recent_measurements">Recent measurements:</string>
-    <string name="alert_dialog_close">Close</string>
 
     <string name="stress_view">Stress</string>
-    <string name="show_stress_history">Show stress history</string>
     <string name="stress_idle">Sit still, relax and press the button to measure your stress</string>
     <string name="stress_measuring">Measuring for one minute. Keep your finger on the sensor, do not move or talk.</string>
     <string name="stress_poor_signal">The signal was too weak or irregular. Cover the sensor with light, steady pressure and try again.</string>
@@ -49,4 +44,30 @@
     <string name="stress_details">Stress: %1$d/100\nHeart rate variability (RMSSD): %2$d ms\nHeart rate: %3$d bpm</string>
     <string name="stress_average">Your average: %1$d/100</string>
     <string name="stress_disclaimer">This is a rough estimate based on heart rate variability, not a medical diagnosis. Results are not comparable to Samsung Health.</string>
+
+    <string name="heart_rate">Heart rate</string>
+    <string name="range_day">Day</string>
+    <string name="range_week">Week</string>
+    <string name="range_month">Month</string>
+    <string name="previous_period">Previous period</string>
+    <string name="next_period">Next period</string>
+    <string name="history_average">Average</string>
+    <string name="history_lowest">Lowest</string>
+    <string name="history_highest">Highest</string>
+    <string name="history_no_entries_period">No measurements in this period</string>
+    <string name="chart_unit_stress">Stress (0–100)</string>
+    <string name="chart_unit_heart_rate">Heart rate (bpm)</string>
+    <string name="chart_selection">%1$s: %2$d</string>
+    <string name="chart_selection_range">%1$s: average %2$d (%3$d–%4$d)</string>
+    <string name="chart_description">Chart of the measurements listed below</string>
+    <string name="history_entry_time">%1$s, %2$s</string>
+    <string name="stress_set_age">Set your age in the settings to compare with people like you.</string>
+    <string name="settings_stress_summary">Heart rate variability declines with age. With your age group and sex, your stress is rated compared to typical values, also for past measurements.</string>
+    <string name="settings_age">Age group</string>
+    <string name="settings_sex">Sex</string>
+    <string name="profile_not_set">Not set</string>
+    <string name="age_under_35">Under 35</string>
+    <string name="age_over_64">65 and older</string>
+    <string name="sex_female">Female</string>
+    <string name="sex_male">Male</string>
 </resources>

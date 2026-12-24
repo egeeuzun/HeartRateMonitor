@@ -31,4 +31,30 @@
 
     </PreferenceCategory>
 
+    <PreferenceCategory
+        app:key="stress_category"
+        app:title="@string/stress_view">
+
+        <Preference
+            app:selectable="false"
+            app:summary="@string/settings_stress_summary" />
+
+        <ListPreference
+            app:defaultValue=""
+            app:entries="@array/age_entries"
+            app:entryValues="@array/age_values"
+            app:key="pref_age_group"
+            app:title="@string/settings_age"
+            app:useSimpleSummaryProvider="true" />
+
+        <ListPreference
+            app:defaultValue=""
+            app:entries="@array/sex_entries"
+            app:entryValues="@array/sex_values"
+            app:key="pref_sex"
+            app:title="@string/settings_sex"
+            app:useSimpleSummaryProvider="true" />
+
+    </PreferenceCategory>
+
 </PreferenceScreen>

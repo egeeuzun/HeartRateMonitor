@@ -10,7 +10,6 @@ class StressHistory(context: Context) {
     fun pushValue(entry: StressHistoryEntry) {
         val values = ContentValues()
         values.put("timestamp", entry.dateTime.time)
-        values.put("score", entry.score)
         values.put("rmssd", entry.rmssd)
         values.put("heartRate", entry.heartRate)
         database.writableDatabase.use { it.insert("stressHistory", null, values) }
@@ -20,10 +19,10 @@ class StressHistory(context: Context) {
     fun queryList(): List<StressHistoryEntry> {
         val entries = ArrayList<StressHistoryEntry>()
         database.readableDatabase.use { db ->
-            val columns = arrayOf("timestamp", "score", "rmssd", "heartRate")
+            val columns = arrayOf("timestamp", "rmssd", "heartRate")
             db.query("stressHistory", columns, null, null, null, null, "id DESC").use {
                 while (it.moveToNext()) {
-                    entries.add(StressHistoryEntry(Date(it.getLong(0)), it.getInt(1), it.getDouble(2), it.getInt(3)))
+                    entries.add(StressHistoryEntry(Date(it.getLong(0)), it.getDouble(1), it.getInt(2)))
                 }
             }
         }

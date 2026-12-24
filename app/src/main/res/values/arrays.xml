@@ -10,4 +10,34 @@
         <item>light</item>
         <item>dark</item>
     </string-array>
+
+    <string-array name="age_entries">
+        <item>@string/profile_not_set</item>
+        <item>@string/age_under_35</item>
+        <item>35–44</item>
+        <item>45–54</item>
+        <item>55–64</item>
+        <item>@string/age_over_64</item>
+    </string-array>
+
+    <string-array name="age_values">
+        <item></item>
+        <item>25</item>
+        <item>35</item>
+        <item>45</item>
+        <item>55</item>
+        <item>65</item>
+    </string-array>
+
+    <string-array name="sex_entries">
+        <item>@string/profile_not_set</item>
+        <item>@string/sex_female</item>
+        <item>@string/sex_male</item>
+    </string-array>
+
+    <string-array name="sex_values">
+        <item></item>
+        <item>female</item>
+        <item>male</item>
+    </string-array>
 </resources>

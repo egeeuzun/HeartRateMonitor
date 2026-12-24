@@ -18,18 +18,13 @@
     <string name="body_sensors_permission_dialog_title">Körpersensoren Berechtigung erforderlich</string>
     <string name="body_sensors_permission_dialog_message">Die Körpersensoren Berechtigung ist erforderlich. Bitte die Berechtigung in den App Einstellungen erlauben.</string>
     <string name="history_view">Verlauf</string>
-    <string name="history_no_entries">Keine Einträge vorhanden!</string>
-    <string name="alert_dialog_show_history">Verlauf anzeigen</string>
     <string name="home_view">Startseite</string>
     <string name="settings_history">Verlauf</string>
     <string name="save_history">Verlauf speichern</string>
     <string name="clear_history">Verlauf löschen</string>
     <string name="clear_history_dialog_message">Gesamten Verlauf löschen?</string>
-    <string name="alert_dialog_recent_measurements">Letzte Messungen:</string>
-    <string name="alert_dialog_close">Schließen</string>
 
     <string name="stress_view">Stress</string>
-    <string name="show_stress_history">Stressverlauf anzeigen</string>
     <string name="stress_idle">Ruhig sitzen, entspannen und Knopf drücken um Stress zu messen</string>
     <string name="stress_measuring">Messung dauert eine Minute. Finger auf dem Sensor lassen, nicht bewegen oder sprechen.</string>
     <string name="stress_poor_signal">Das Signal war zu schwach oder unregelmäßig. Den Sensor mit leichtem, gleichmäßigem Druck abdecken und erneut versuchen.</string>
@@ -41,4 +36,30 @@
     <string name="stress_details">Stress: %1$d/100\nHerzfrequenzvariabilität (RMSSD): %2$d ms\nPuls: %3$d bpm</string>
     <string name="stress_average">Dein Durchschnitt: %1$d/100</string>
     <string name="stress_disclaimer">Dies ist eine grobe Schätzung anhand der Herzfrequenzvariabilität, keine medizinische Diagnose. Die Ergebnisse sind nicht mit Samsung Health vergleichbar.</string>
+
+    <string name="heart_rate">Puls</string>
+    <string name="range_day">Tag</string>
+    <string name="range_week">Woche</string>
+    <string name="range_month">Monat</string>
+    <string name="previous_period">Vorheriger Zeitraum</string>
+    <string name="next_period">Nächster Zeitraum</string>
+    <string name="history_average">Durchschnitt</string>
+    <string name="history_lowest">Niedrigster</string>
+    <string name="history_highest">Höchster</string>
+    <string name="history_no_entries_period">Keine Messungen in diesem Zeitraum</string>
+    <string name="chart_unit_stress">Stress (0–100)</string>
+    <string name="chart_unit_heart_rate">Puls (bpm)</string>
+    <string name="chart_selection">%1$s: %2$d</string>
+    <string name="chart_selection_range">%1$s: Durchschnitt %2$d (%3$d–%4$d)</string>
+    <string name="chart_description">Diagramm der unten aufgelisteten Messungen</string>
+    <string name="history_entry_time">%1$s, %2$s</string>
+    <string name="stress_set_age">Gib in den Einstellungen dein Alter an, um dich mit ähnlichen Personen zu vergleichen.</string>
+    <string name="settings_stress_summary">Die Herzfrequenzvariabilität sinkt mit dem Alter. Mit Altersgruppe und Geschlecht wird dein Stress im Vergleich zu typischen Werten bewertet, auch bei früheren Messungen.</string>
+    <string name="settings_age">Altersgruppe</string>
+    <string name="settings_sex">Geschlecht</string>
+    <string name="profile_not_set">Keine Angabe</string>
+    <string name="age_under_35">Unter 35</string>
+    <string name="age_over_64">65 und älter</string>
+    <string name="sex_female">Weiblich</string>
+    <string name="sex_male">Männlich</string>
 </resources>

@@ -18,7 +18,9 @@ import me.ecogaming.heartratemonitor.R
 import me.ecogaming.heartratemonitor.database.StressHistory
 import me.ecogaming.heartratemonitor.database.StressHistoryEntry
 import me.ecogaming.heartratemonitor.databinding.FragmentStressBinding
+import me.ecogaming.heartratemonitor.stress.StressCalculator
 import me.ecogaming.heartratemonitor.stress.StressLevel
+import me.ecogaming.heartratemonitor.stress.StressNorm
 import me.ecogaming.heartratemonitor.stress.StressRecorder
 import me.ecogaming.heartratemonitor.stress.StressResult
 import java.util.Date
@@ -131,23 +133,28 @@ class StressFragment : Fragment() {
     }
 
     private fun showResult(result: StressResult) {
+        val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(requireContext())
+        val norm = StressNorm.of(sharedPreferences)
+        val score = StressCalculator.score(result.rmssd, norm)
         // Compare to earlier measurements only, so query before saving
-        val scores = stressHistory.queryList().map { it.score }
+        val scores = stressHistory.queryList().map { StressCalculator.score(it.rmssd, norm) }
         val average = if (scores.isEmpty()) null else scores.average().roundToInt()
 
-        binding.textStressStatus.setText(stressLevelName(StressLevel.of(result.score)))
-        binding.gaugeStress.setScores(result.score, average)
+        binding.textStressStatus.setText(stressLevelName(StressLevel.of(score)))
+        binding.gaugeStress.setScores(score, average)
         val details = getString(
-            R.string.stress_details, result.score, result.rmssd.roundToInt(), result.heartRate
+            R.string.stress_details, score, result.rmssd.roundToInt(), result.heartRate
         )
-        binding.textStressDetails.text =
-            if (average == null) details else details + "\n" + getString(R.string.stress_average, average)
+        binding.textStressDetails.text = listOfNotNull(
+            details,
+            average?.let { getString(R.string.stress_average, it) },
+            if (norm == null) getString(R.string.stress_set_age) else null
+        ).joinToString("\n")
         binding.groupStressResult.isVisible = true
 
-        val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(requireContext())
         if (sharedPreferences.getBoolean("pref_save_history", true)) {
             stressHistory.pushValue(
-                StressHistoryEntry(Date(), result.score, result.rmssd, result.heartRate)
+                StressHistoryEntry(Date(), result.rmssd, result.heartRate)
             )
         }
     }

@@ -56,7 +56,7 @@ class StressTest {
                 val case = "rate=$rate sign=$sign mean=$mean variation=$variation true=${rmssd(beats)} got=$result"
                 assertNotNull(case, result)
                 assertEquals(case, 60000 / mean, result!!.heartRate.toDouble(), 2.0)
-                assertEquals(case, StressCalculator.score(rmssd(beats)).toDouble(), result.score.toDouble(), 12.0)
+                assertEquals(case, StressCalculator.score(rmssd(beats)).toDouble(), StressCalculator.score(result.rmssd).toDouble(), 12.0)
             }
         }
     }
@@ -78,7 +78,7 @@ class StressTest {
         val result = StressCalculator.fromPpg(
             keep.map { times[it] }.toDoubleArray(), keep.map { values[it] }.toDoubleArray()
         )
-        assertEquals(StressCalculator.score(rmssd(beats)).toDouble(), result!!.score.toDouble(), 12.0)
+        assertEquals(StressCalculator.score(rmssd(beats)).toDouble(), StressCalculator.score(result!!.rmssd).toDouble(), 12.0)
     }
 
     @Test
@@ -102,6 +102,22 @@ class StressTest {
         assertEquals(StressLevel.HIGH, StressLevel.of(StressCalculator.score(15.0)))
         assertEquals(StressLevel.MEDIUM, StressLevel.of(StressCalculator.score(32.0)))
         assertEquals(StressLevel.LOW, StressLevel.of(StressCalculator.score(70.0)))
+    }
+
+    @Test
+    fun comparesToAgeAndSex() {
+        assertNull(StressNorm.of(null, "male"))
+        assertNull(StressNorm.of("", ""))
+        val youngFemale = StressNorm.of("25", "female")!!
+        val oldMale = StressNorm.of("65", "male")!!
+        // The medians of the reference groups
+        assertEquals(50, youngFemale.score(37.9))
+        assertEquals(50, oldMale.score(16.7))
+        assertEquals(StressLevel.HIGH, StressLevel.of(youngFemale.score(16.7)))
+        assertEquals(StressLevel.LOW, StressLevel.of(oldMale.score(37.9)))
+        assertEquals(100, oldMale.score(0.0))
+        val average = StressNorm.of("45", null)!!.score(25.0)
+        assertTrue(average in StressNorm.of("45", "male")!!.score(25.0)..StressNorm.of("45", "female")!!.score(25.0))
     }
 
     @Test

@@ -18,6 +18,7 @@ class Storage(context: Context): SQLiteOpenHelper(context, DATABASE_NAME, null, 
         createStressHistory(db)
     }
 
+    // The score column is unused, the score is calculated from rmssd when shown
     private fun createStressHistory(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE IF NOT EXISTS stressHistory (id INTEGER PRIMARY KEY, timestamp INTEGER, score INTEGER, rmssd REAL, heartRate INTEGER)")
     }
