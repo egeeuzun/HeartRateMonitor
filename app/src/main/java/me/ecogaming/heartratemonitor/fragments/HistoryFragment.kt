@@ -8,13 +8,14 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.edit
+import androidx.core.os.bundleOf
 import androidx.core.view.MenuHost
 import androidx.core.view.MenuProvider
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.commit
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import androidx.preference.PreferenceManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.transition.MaterialFadeThrough
@@ -30,9 +31,10 @@ import me.ecogaming.heartratemonitor.databinding.FragmentHistoryBinding
 import me.ecogaming.heartratemonitor.history.HistoryListAdapter
 import me.ecogaming.heartratemonitor.history.HistoryRow
 import me.ecogaming.heartratemonitor.stress.StressCalculator
+import me.ecogaming.heartratemonitor.stress.StressLevel
 import me.ecogaming.heartratemonitor.stress.StressNorm
 
-/** Lists every saved measurement, newest first. The charts are on a separate tab. */
+/** Lists every saved measurement, newest first. The cards above open the charts of one type. */
 class HistoryFragment : Fragment() {
 
     private var _binding: FragmentHistoryBinding? = null
@@ -88,12 +90,10 @@ class HistoryFragment : Fragment() {
         binding.listHistory.adapter = adapter
         binding.listHistory.itemAnimator = null
 
-        val showCharts = savedInstanceState?.getBoolean(STATE_SHOW_CHARTS) ?: false
-        binding.toggleView.check(if (showCharts) R.id.button_view_charts else R.id.button_view_list)
-        showView(showCharts)
-        binding.toggleView.addOnButtonCheckedListener { _, checkedId, isChecked ->
-            if (isChecked) showView(checkedId == R.id.button_view_charts)
-        }
+        binding.cardHeartRate.textCardTitle.setText(R.string.heart_rate)
+        binding.cardStress.textCardTitle.setText(R.string.stress_view)
+        binding.cardHeartRate.root.setOnClickListener { showCharts(false) }
+        binding.cardStress.root.setOnClickListener { showCharts(true) }
 
         val preferences = PreferenceManager.getDefaultSharedPreferences(requireContext())
         binding.cardSavingOff.isVisible = !preferences.getBoolean("pref_save_history", true)
@@ -105,13 +105,6 @@ class HistoryFragment : Fragment() {
         // Loads the measurements now and again whenever one is saved
         viewLifecycleOwner.lifecycleScope.launch {
             HistoryChanges.version.collectLatest { loadRows() }
-        }
-    }
-
-    override fun onSaveInstanceState(outState: Bundle) {
-        super.onSaveInstanceState(outState)
-        _binding?.let {
-            outState.putBoolean(STATE_SHOW_CHARTS, it.toggleView.checkedButtonId == R.id.button_view_charts)
         }
     }
 
@@ -133,16 +126,29 @@ class HistoryFragment : Fragment() {
             )
         }
         adapter.setRows(rows)
+        // The newest entry of each type
+        val entries = rows.filterIsInstance<HistoryRow.Entry>()
+        val heartRate = entries.firstOrNull { it.score == null }?.heartRate
+        val score = entries.firstNotNullOfOrNull { it.score }
+        binding.cardHeartRate.textCardValue.text =
+            if (heartRate == null) "–" else getString(R.string.text_heart_rate, heartRate.toString())
+        binding.cardStress.textCardValue.text =
+            if (score == null) "–" else getString(StressLevel.of(score).label)
         binding.listHistory.scrollToPosition(0)
         binding.textEmpty.isVisible = rows.isEmpty()
     }
 
-    private fun showView(charts: Boolean) {
-        binding.groupList.isVisible = !charts
-        binding.containerCharts.isVisible = charts
-        if (charts && childFragmentManager.findFragmentById(R.id.container_charts) == null) {
-            childFragmentManager.commit { add(R.id.container_charts, HistoryChartsFragment()) }
-        }
+    private fun showCharts(stress: Boolean) {
+        val navController = findNavController()
+        // Both cards may be pressed at the same time
+        if (navController.currentDestination?.id != R.id.historyFragment) return
+        navController.navigate(
+            R.id.action_historyFragment_to_historyChartsFragment,
+            bundleOf(
+                HistoryChartsFragment.ARG_SHOW_STRESS to stress,
+                HistoryChartsFragment.ARG_TITLE to getString(if (stress) R.string.stress_view else R.string.heart_rate)
+            )
+        )
     }
 
     private fun clearHistory() {
@@ -155,9 +161,5 @@ class HistoryFragment : Fragment() {
             }
             .setNegativeButton(R.string.cancel, null)
             .show()
-    }
-
-    companion object {
-        private const val STATE_SHOW_CHARTS = "show_charts"
     }
 }

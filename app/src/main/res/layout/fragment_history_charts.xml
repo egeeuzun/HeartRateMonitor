@@ -12,33 +12,6 @@
     android:paddingBottom="16dp">
 
     <com.google.android.material.button.MaterialButtonToggleGroup
-        android:id="@+id/toggle_type"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:checkedButton="@id/button_type_stress"
-        app:selectionRequired="true"
-        app:singleSelection="true">
-
-        <Button
-            android:id="@+id/button_type_stress"
-            style="?attr/materialButtonTonalStyle"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:checkable="true"
-            android:text="@string/stress_view" />
-
-        <Button
-            android:id="@+id/button_type_heart_rate"
-            style="?attr/materialButtonTonalStyle"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:checkable="true"
-            android:text="@string/heart_rate" />
-    </com.google.android.material.button.MaterialButtonToggleGroup>
-
-    <com.google.android.material.button.MaterialButtonToggleGroup
         android:id="@+id/toggle_range"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

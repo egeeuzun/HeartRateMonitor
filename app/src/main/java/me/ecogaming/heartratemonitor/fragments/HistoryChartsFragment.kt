@@ -13,6 +13,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.preference.PreferenceManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.color.MaterialColors
+import com.google.android.material.transition.MaterialFadeThrough
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -37,7 +38,7 @@ import java.util.Date
 import java.util.Locale
 import kotlin.math.roundToInt
 
-/** Charts and averages of a day, week or month, shown within [HistoryFragment]. */
+/** Charts and averages of either stress or heart rate for a day, week or month. */
 class HistoryChartsFragment : Fragment() {
 
     private var _binding: FragmentHistoryChartsBinding? = null
@@ -50,9 +51,7 @@ class HistoryChartsFragment : Fragment() {
     private lateinit var stressHistory: StressHistory
     private lateinit var dayAdapter: DayStripAdapter
 
-    private var showStress = true
-    /** Until the user chooses a type, the one which was measured last is shown. */
-    private var typeChosen = false
+    private val showStress get() = requireArguments().getBoolean(ARG_SHOW_STRESS)
     private var range = HistoryRange.DAY
     private var loading: Job? = null
     private var measurements = emptyList<Measurement>()
@@ -60,17 +59,15 @@ class HistoryChartsFragment : Fragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enterTransition = MaterialFadeThrough()
+        exitTransition = MaterialFadeThrough()
         if (savedInstanceState != null) {
-            showStress = savedInstanceState.getBoolean(STATE_SHOW_STRESS)
-            typeChosen = savedInstanceState.getBoolean(STATE_TYPE_CHOSEN)
             range = HistoryRange.values()[savedInstanceState.getInt(STATE_RANGE)]
         }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        outState.putBoolean(STATE_SHOW_STRESS, showStress)
-        outState.putBoolean(STATE_TYPE_CHOSEN, typeChosen)
         outState.putInt(STATE_RANGE, range.ordinal)
     }
 
@@ -100,7 +97,6 @@ class HistoryChartsFragment : Fragment() {
         binding.listDays.adapter = dayAdapter
         binding.listDays.itemAnimator = null
 
-        binding.toggleType.check(if (showStress) R.id.button_type_stress else R.id.button_type_heart_rate)
         binding.toggleRange.check(
             when (range) {
                 HistoryRange.DAY -> R.id.button_range_day
@@ -108,15 +104,6 @@ class HistoryChartsFragment : Fragment() {
                 HistoryRange.MONTH -> R.id.button_range_month
             }
         )
-        binding.toggleType.addOnButtonCheckedListener { _, checkedId, isChecked ->
-            val stressChecked = checkedId == R.id.button_type_stress
-            // Nothing to do if the type was set by loadMeasurements
-            if (isChecked && stressChecked != showStress) {
-                showStress = stressChecked
-                typeChosen = true
-                loadMeasurements()
-            }
-        }
         binding.toggleRange.addOnButtonCheckedListener { _, checkedId, isChecked ->
             if (isChecked) {
                 range = when (checkedId) {
@@ -150,10 +137,6 @@ class HistoryChartsFragment : Fragment() {
         val norm = StressNorm.of(PreferenceManager.getDefaultSharedPreferences(requireContext()))
         loading?.cancel()
         loading = viewLifecycleOwner.lifecycleScope.launch {
-            if (!typeChosen) {
-                showStress = withContext(Dispatchers.IO) { isStressLatest() }
-                binding.toggleType.check(if (showStress) R.id.button_type_stress else R.id.button_type_heart_rate)
-            }
             val loadStress = showStress
             val now = System.currentTimeMillis()
             val (loaded, days) = withContext(Dispatchers.IO) {
@@ -172,12 +155,6 @@ class HistoryChartsFragment : Fragment() {
             (binding.listDays.layoutManager as LinearLayoutManager).scrollToPosition(days.lastIndex)
             showPeriod(HistoryPeriod.containing(range, now))
         }
-    }
-
-    private fun isStressLatest(): Boolean {
-        val heartRate = heartRateHistory.queryList(1).firstOrNull() ?: return true
-        val stress = stressHistory.queryList(1).firstOrNull() ?: return false
-        return stress.dateTime >= heartRate.dateTime
     }
 
     private fun showPeriod(newPeriod: HistoryPeriod) {
@@ -303,8 +280,8 @@ class HistoryChartsFragment : Fragment() {
     )
 
     companion object {
-        private const val STATE_SHOW_STRESS = "show_stress"
-        private const val STATE_TYPE_CHOSEN = "type_chosen"
+        const val ARG_SHOW_STRESS = "show_stress"
+        const val ARG_TITLE = "title"
         private const val STATE_RANGE = "range"
     }
 }

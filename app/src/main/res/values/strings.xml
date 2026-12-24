@@ -82,8 +82,6 @@
     <string name="latest_time">Latest %1$s</string>
     <string name="daily_average">Daily avg.</string>
     <string name="stress_through_day">Stress through the day</string>
-    <string name="history_list">List</string>
-    <string name="history_charts">Charts</string>
     <string name="history_empty">No measurements saved yet</string>
     <string name="history_saving_off">Saving is turned off, so new measurements do not appear here.</string>
     <string name="history_saving_turn_on">Turn on</string>

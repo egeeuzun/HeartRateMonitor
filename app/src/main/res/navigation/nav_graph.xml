@@ -38,7 +38,23 @@
         android:id="@+id/historyFragment"
         android:name="me.ecogaming.heartratemonitor.fragments.HistoryFragment"
         android:label="@string/history_view"
-        tools:layout="@layout/fragment_history" />
+        tools:layout="@layout/fragment_history" >
+        <action
+            android:id="@+id/action_historyFragment_to_historyChartsFragment"
+            app:destination="@id/historyChartsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/historyChartsFragment"
+        android:name="me.ecogaming.heartratemonitor.fragments.HistoryChartsFragment"
+        android:label="{title}"
+        tools:layout="@layout/fragment_history_charts" >
+        <argument
+            android:name="title"
+            app:argType="string" />
+        <argument
+            android:name="show_stress"
+            app:argType="boolean" />
+    </fragment>
     <fragment
         android:id="@+id/stressFragment"
         android:name="me.ecogaming.heartratemonitor.fragments.StressFragment"

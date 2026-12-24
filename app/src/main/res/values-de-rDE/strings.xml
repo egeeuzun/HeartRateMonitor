@@ -74,8 +74,6 @@
     <string name="latest_time">Zuletzt %1$s</string>
     <string name="daily_average">Tages-Ø</string>
     <string name="stress_through_day">Stress im Tagesverlauf</string>
-    <string name="history_list">Liste</string>
-    <string name="history_charts">Diagramme</string>
     <string name="history_empty">Noch keine Messungen gespeichert</string>
     <string name="history_saving_off">Das Speichern ist ausgeschaltet, deshalb erscheinen neue Messungen hier nicht.</string>
     <string name="history_saving_turn_on">Einschalten</string>

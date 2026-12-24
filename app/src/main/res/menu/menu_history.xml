@@ -7,5 +7,5 @@
         android:id="@+id/action_clear_history"
         android:title="@string/clear_history"
         android:icon="@drawable/ic_delete"
-        app:showAsAction="always" />
+        app:showAsAction="never" />
 </menu>
