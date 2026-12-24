@@ -11,9 +11,17 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
+import androidx.core.view.HapticFeedbackConstantsCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import androidx.preference.PreferenceManager
+import com.google.android.material.transition.MaterialFadeThrough
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import me.ecogaming.heartratemonitor.R
 import me.ecogaming.heartratemonitor.database.StressHistory
 import me.ecogaming.heartratemonitor.database.StressHistoryEntry
@@ -47,13 +55,20 @@ class StressFragment : Fragment() {
             }
         }
 
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enterTransition = MaterialFadeThrough()
+        exitTransition = MaterialFadeThrough()
+    }
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
         val sensorManager = requireContext().getSystemService(Context.SENSOR_SERVICE) as SensorManager
         recorder = StressRecorder(sensorManager) { heartRate ->
-            binding.textStressHeartRate.text =
+            binding.pulse.heartRate = heartRate
+            binding.textHeroCaption.text =
                 if (heartRate > 0) getString(R.string.text_heart_rate, heartRate.toString()) else ""
         }
         stressHistory = StressHistory(requireContext())
@@ -64,6 +79,10 @@ class StressFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        binding.tileVariability.textTileLabel.setText(R.string.variability)
+        binding.tileHeartRate.textTileLabel.setText(R.string.heart_rate)
+        binding.tileAverage.textTileLabel.setText(R.string.your_average)
 
         binding.buttonMeasureStress.setOnClickListener {
             if (timer != null) {
@@ -99,24 +118,34 @@ class StressFragment : Fragment() {
             return
         }
         binding.groupStressResult.isVisible = false
+        binding.barStress.isVisible = false
+        binding.textStressHint.isVisible = false
         binding.progressStress.progress = 0
         binding.progressStress.isVisible = true
+        binding.pulse.heartRate = 0
+        binding.pulse.isMeasuring = true
+        showHeroText("", "")
         binding.textStressStatus.setText(R.string.stress_measuring)
         binding.buttonMeasureStress.setText(R.string.button_measure_heart_rate_stop)
+        binding.buttonMeasureStress.setIconResource(R.drawable.ic_stop)
         binding.root.keepScreenOn = true
 
         recorder.start()
-        timer = object : CountDownTimer(DURATION_MS, 500) {
+        timer = object : CountDownTimer(DURATION_MS, 100) {
             override fun onTick(millisUntilFinished: Long) {
-                binding.progressStress.progress = (100 - millisUntilFinished * 100 / DURATION_MS).toInt()
+                binding.progressStress.progress = (1000 - millisUntilFinished * 1000 / DURATION_MS).toInt()
+                binding.textHero.text =
+                    getString(R.string.seconds_left, ((millisUntilFinished + 999) / 1000).toInt())
             }
 
             override fun onFinish() {
-                stopMeasuring()
-                when (val outcome = recorder.evaluate()) {
-                    is StressRecorder.Outcome.Success -> showResult(outcome.result)
-                    StressRecorder.Outcome.PoorSignal -> binding.textStressStatus.setText(R.string.stress_poor_signal)
-                    StressRecorder.Outcome.NoData -> binding.textStressStatus.setText(R.string.stress_no_data)
+                recorder.finish { outcome ->
+                    stopMeasuring()
+                    when (outcome) {
+                        is StressRecorder.Outcome.Success -> showResult(outcome.result)
+                        StressRecorder.Outcome.PoorSignal -> binding.textStressStatus.setText(R.string.stress_poor_signal)
+                        StressRecorder.Outcome.NoData -> binding.textStressStatus.setText(R.string.stress_no_data)
+                    }
                 }
             }
         }.start()
@@ -125,47 +154,61 @@ class StressFragment : Fragment() {
     private fun stopMeasuring() {
         timer?.cancel()
         timer = null
-        recorder.stop()
+        recorder.cancel()
         binding.root.keepScreenOn = false
-        binding.progressStress.isVisible = false
-        binding.textStressHeartRate.text = ""
+        binding.progressStress.isInvisible = true
+        binding.pulse.isMeasuring = false
+        binding.imageHero.isVisible = true
+        binding.textHero.isVisible = false
+        binding.textHeroCaption.isVisible = false
         binding.buttonMeasureStress.setText(R.string.button_measure_heart_rate)
+        binding.buttonMeasureStress.setIconResource(R.drawable.ic_stress)
+    }
+
+    private fun showHeroText(text: String, caption: String) {
+        binding.imageHero.isVisible = false
+        binding.textHero.isVisible = true
+        binding.textHeroCaption.isVisible = true
+        binding.textHero.text = text
+        binding.textHeroCaption.text = caption
     }
 
     private fun showResult(result: StressResult) {
         val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(requireContext())
         val norm = StressNorm.of(sharedPreferences)
         val score = StressCalculator.score(result.rmssd, norm)
-        // Compare to earlier measurements only, so query before saving
-        val scores = stressHistory.queryList().map { StressCalculator.score(it.rmssd, norm) }
-        val average = if (scores.isEmpty()) null else scores.average().roundToInt()
 
-        binding.textStressStatus.setText(stressLevelName(StressLevel.of(score)))
-        binding.gaugeStress.setScores(score, average)
-        val details = getString(
-            R.string.stress_details, score, result.rmssd.roundToInt(), result.heartRate
-        )
-        binding.textStressDetails.text = listOfNotNull(
-            details,
-            average?.let { getString(R.string.stress_average, it) },
-            if (norm == null) getString(R.string.stress_set_age) else null
-        ).joinToString("\n")
+        showHeroText(score.toString(), getString(R.string.out_of_100))
+        binding.textStressStatus.setText(StressLevel.of(score).label)
+        binding.textStressHint.setText(R.string.stress_set_age)
+        binding.textStressHint.isVisible = norm == null
+        binding.barStress.isVisible = true
+        binding.barStress.setScores(score, null, "")
+        binding.tileVariability.textTileValue.text = result.rmssd.roundToInt().toString()
+        binding.tileHeartRate.textTileValue.text = result.heartRate.toString()
+        binding.tileAverage.textTileValue.text = "–"
         binding.groupStressResult.isVisible = true
+        ViewCompat.performHapticFeedback(binding.root, HapticFeedbackConstantsCompat.CONFIRM)
 
-        if (sharedPreferences.getBoolean("pref_save_history", true)) {
-            stressHistory.pushValue(
-                StressHistoryEntry(Date(), result.rmssd, result.heartRate)
-            )
+        val entry = StressHistoryEntry(Date(), result.rmssd, result.heartRate)
+        val save = sharedPreferences.getBoolean("pref_save_history", true)
+        val history = stressHistory
+        // Saving must also finish if the user leaves this screen, so it is not cancelled with the view
+        requireActivity().lifecycleScope.launch {
+            val average = withContext(Dispatchers.IO) {
+                // Compare to earlier measurements only, so query before saving
+                val scores = history.queryList().map { StressCalculator.score(it.rmssd, norm) }
+                if (save) history.pushValue(entry)
+                if (scores.isEmpty()) null else scores.average().roundToInt()
+            }
+            if (average != null) _binding?.let {
+                it.tileAverage.textTileValue.text = average.toString()
+                it.barStress.setScores(score, average, getString(R.string.your_average))
+            }
         }
     }
 
     companion object {
         private const val DURATION_MS = 60_000L
-
-        fun stressLevelName(level: StressLevel) = when (level) {
-            StressLevel.LOW -> R.string.stress_level_low
-            StressLevel.MEDIUM -> R.string.stress_level_medium
-            StressLevel.HIGH -> R.string.stress_level_high
-        }
     }
 }

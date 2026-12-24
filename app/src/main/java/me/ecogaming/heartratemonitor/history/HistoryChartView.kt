@@ -4,8 +4,10 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.DashPathEffect
+import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.Shader
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
@@ -19,7 +21,7 @@ class HistoryChartView @JvmOverloads constructor(
     context: Context, attrs: AttributeSet? = null
 ) : View(context, attrs) {
 
-    /** A coloured background area, e.g. for a stress level. */
+    /** The line has this colour within a value range, e.g. for a stress level. */
     class Zone(val from: Int, val to: Int, val color: Int)
 
     class Label(val position: Float, val text: String)
@@ -27,16 +29,16 @@ class HistoryChartView @JvmOverloads constructor(
     var onPointSelected: ((ChartPoint?) -> Unit)? = null
 
     private val density = resources.displayMetrics.density
-    private val lineColor = themeColor(com.google.android.material.R.attr.colorPrimary)
+    private val lineColor = themeColor(androidx.appcompat.R.attr.colorPrimary)
     private val textColor = themeColor(com.google.android.material.R.attr.colorOnSurfaceVariant)
-    private val surfaceColor = themeColor(com.google.android.material.R.attr.colorSurface)
+    private val surfaceColor = themeColor(com.google.android.material.R.attr.colorSurfaceContainer)
 
     private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = textColor
-        textSize = 11 * resources.displayMetrics.scaledDensity
+        textSize = 11 * density * resources.configuration.fontScale
     }
     private val gridPaint = Paint().apply {
-        color = ColorUtils.setAlphaComponent(textColor, 50)
+        color = ColorUtils.setAlphaComponent(textColor, 40)
         strokeWidth = density
     }
     private val crosshairPaint = Paint().apply {
@@ -47,18 +49,15 @@ class HistoryChartView @JvmOverloads constructor(
         color = textColor
         style = Paint.Style.STROKE
         strokeWidth = 1.5f * density
-        pathEffect = DashPathEffect(floatArrayOf(6 * density, 4 * density), 0f)
+        pathEffect = DashPathEffect(floatArrayOf(2 * density, 4 * density), 0f)
     }
-    private val zonePaint = Paint()
     private val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = lineColor
         style = Paint.Style.STROKE
-        strokeWidth = 2 * density
+        strokeWidth = 2.5f * density
         strokeJoin = Paint.Join.ROUND
+        strokeCap = Paint.Cap.ROUND
     }
     private val rangePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ColorUtils.setAlphaComponent(lineColor, 90)
-        strokeWidth = 8 * density
         strokeCap = Paint.Cap.ROUND
     }
     private val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -71,26 +70,60 @@ class HistoryChartView @JvmOverloads constructor(
     private var average: Int? = null
     private var selected: ChartPoint? = null
 
+    // Everything that stays the same between frames is calculated only once
+    private var plotLeft = 0f
+    private var plotRight = 0f
+    private val plotTop = 8 * density
+    private var plotBottom = 0f
+
     /**
      * @param ticks ascending values of the grid lines, the first and last one limit the axis
-     * @param average shown as dashed line
+     * @param average shown as dotted line
      */
     fun setData(
         points: List<ChartPoint>, labels: List<Label>, ticks: List<Int>, zones: List<Zone>, average: Int?
     ) {
-        this.average = average
         this.points = points
         this.labels = labels
         this.ticks = ticks
         this.zones = zones
+        this.average = average
         selected = null
+        updateGeometry()
         invalidate()
     }
 
-    private val plotLeft get() = ticks.maxOf { textPaint.measureText(it.toString()) } + 8 * density
-    private val plotRight get() = width - 8 * density
-    private val plotTop get() = 8 * density
-    private val plotBottom get() = height - textPaint.textSize - 10 * density
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) = updateGeometry()
+
+    private fun updateGeometry() {
+        if (width == 0 || height == 0) return
+        plotLeft = ticks.maxOf { textPaint.measureText(it.toString()) } + 8 * density
+        plotRight = width - 8 * density
+        plotBottom = height - textPaint.textSize - 10 * density
+
+        val shader = if (zones.isEmpty()) null else {
+            // Each colour is reached in the middle of its zone
+            val range = (ticks.last() - ticks.first()).toFloat()
+            LinearGradient(
+                0f, plotBottom, 0f, plotTop, IntArray(zones.size) { zones[it].color },
+                FloatArray(zones.size) { ((zones[it].from + zones[it].to) / 2f - ticks.first()) / range },
+                Shader.TileMode.CLAMP
+            )
+        }
+        linePaint.color = lineColor
+        linePaint.shader = shader
+        rangePaint.color = lineColor
+        rangePaint.shader = shader
+        rangePaint.alpha = 90
+        // Leave space between the days of a month
+        rangePaint.strokeWidth = if (points.size > 14) 5 * density else 8 * density
+
+        linePath.rewind()
+        points.forEachIndexed { i, point ->
+            if (i == 0) linePath.moveTo(x(point.position), y(point.average))
+            else linePath.lineTo(x(point.position), y(point.average))
+        }
+    }
 
     private fun x(position: Float) = plotLeft + position * (plotRight - plotLeft)
 
@@ -101,11 +134,6 @@ class HistoryChartView @JvmOverloads constructor(
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-
-        for (zone in zones) {
-            zonePaint.color = ColorUtils.setAlphaComponent(zone.color, 36)
-            canvas.drawRect(plotLeft, y(zone.to), plotRight, y(zone.from), zonePaint)
-        }
 
         textPaint.textAlign = Paint.Align.RIGHT
         for (tick in ticks) {
@@ -129,19 +157,14 @@ class HistoryChartView @JvmOverloads constructor(
                 canvas.drawLine(x(point.position), y(point.min), x(point.position), y(point.max), rangePaint)
             }
         }
-
-        linePath.rewind()
-        points.forEachIndexed { i, point ->
-            if (i == 0) linePath.moveTo(x(point.position), y(point.average))
-            else linePath.lineTo(x(point.position), y(point.average))
-        }
         canvas.drawPath(linePath, linePaint)
 
+        val scale = if (points.size > 14) 0.7f else 1f
         for (point in points) {
-            val radius = (if (point == selected) 6 else 4) * density
+            val radius = (if (point === selected) 7 else 4) * density * scale
             dotPaint.color = surfaceColor
-            canvas.drawCircle(x(point.position), y(point.average), radius + 2 * density, dotPaint)
-            dotPaint.color = lineColor
+            canvas.drawCircle(x(point.position), y(point.average), radius + 2 * density * scale, dotPaint)
+            dotPaint.color = zones.lastOrNull { point.average >= it.from }?.color ?: lineColor
             canvas.drawCircle(x(point.position), y(point.average), radius, dotPaint)
         }
     }
@@ -152,7 +175,7 @@ class HistoryChartView @JvmOverloads constructor(
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN, MotionEvent.ACTION_MOVE -> {
                 val nearest = points.minByOrNull { abs(x(it.position) - event.x) }
-                if (nearest != selected) {
+                if (nearest !== selected) {
                     selected = nearest
                     onPointSelected?.invoke(nearest)
                     invalidate()

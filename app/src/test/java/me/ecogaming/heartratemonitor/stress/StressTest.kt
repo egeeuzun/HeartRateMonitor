@@ -100,8 +100,9 @@ class StressTest {
         assertEquals(100, StressCalculator.score(10.0))
         assertEquals(0, StressCalculator.score(150.0))
         assertEquals(StressLevel.HIGH, StressLevel.of(StressCalculator.score(15.0)))
-        assertEquals(StressLevel.MEDIUM, StressLevel.of(StressCalculator.score(32.0)))
-        assertEquals(StressLevel.LOW, StressLevel.of(StressCalculator.score(70.0)))
+        assertEquals(StressLevel.MODERATE, StressLevel.of(StressCalculator.score(25.0)))
+        assertEquals(StressLevel.LOW, StressLevel.of(StressCalculator.score(45.0)))
+        assertEquals(StressLevel.RELAXED, StressLevel.of(StressCalculator.score(70.0)))
     }
 
     @Test
@@ -114,10 +115,17 @@ class StressTest {
         assertEquals(50, youngFemale.score(37.9))
         assertEquals(50, oldMale.score(16.7))
         assertEquals(StressLevel.HIGH, StressLevel.of(youngFemale.score(16.7)))
-        assertEquals(StressLevel.LOW, StressLevel.of(oldMale.score(37.9)))
+        assertEquals(StressLevel.RELAXED, StressLevel.of(oldMale.score(37.9)))
         assertEquals(100, oldMale.score(0.0))
         val average = StressNorm.of("45", null)!!.score(25.0)
         assertTrue(average in StressNorm.of("45", "male")!!.score(25.0)..StressNorm.of("45", "female")!!.score(25.0))
+    }
+
+    @Test
+    fun percentagesAddUpTo100() {
+        assertEquals(listOf(34, 33, 0, 33), StressLevel.percentages(listOf(0, 24, 25, 49, 75, 100)).values.toList())
+        assertEquals(listOf(0, 0, 0, 0), StressLevel.percentages(emptyList()).values.toList())
+        assertEquals(100, StressLevel.percentages(listOf(10, 30, 30, 60, 60, 60, 90)).values.sum())
     }
 
     @Test

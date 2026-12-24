@@ -21,16 +21,18 @@ class HeartRateHistory(context: Context) {
     }
 
     @SuppressLint("Range")
-    fun queryList(): ArrayList<HeartRateHistoryEntry> {
+    /** Returns the newest entries first. */
+    fun queryList(limit: Int? = null): ArrayList<HeartRateHistoryEntry> {
+        val format = HeartRateHistoryEntry.createFormat()
         val entries = ArrayList<HeartRateHistoryEntry>()
         val db = database.readableDatabase
         // pull history by id descending (newest added first)
-        val cursor = db.query("heartRateHistory", null, null, null, null, null, "id DESC")
+        val cursor = db.query("heartRateHistory", null, null, null, null, null, "id DESC", limit?.toString())
         // gets entries and iterates through them
         while (cursor.moveToNext()) {
             val dateTimeString = cursor.getString(cursor.getColumnIndex("dateTime"))
             val heartRateValue = cursor.getString(cursor.getColumnIndex("heartRateValue"))
-            entries.add(HeartRateHistoryEntry.createWithString(dateTimeString, heartRateValue.toInt()))
+            entries.add(HeartRateHistoryEntry.createWithString(dateTimeString, heartRateValue.toInt(), format))
         }
         cursor.close()
         db.close()

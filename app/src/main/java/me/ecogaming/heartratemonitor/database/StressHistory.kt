@@ -15,12 +15,12 @@ class StressHistory(context: Context) {
         database.writableDatabase.use { it.insert("stressHistory", null, values) }
     }
 
-    /** Returns all entries, newest first. */
-    fun queryList(): List<StressHistoryEntry> {
+    /** Returns the newest entries first. */
+    fun queryList(limit: Int? = null): List<StressHistoryEntry> {
         val entries = ArrayList<StressHistoryEntry>()
         database.readableDatabase.use { db ->
             val columns = arrayOf("timestamp", "rmssd", "heartRate")
-            db.query("stressHistory", columns, null, null, null, null, "id DESC").use {
+            db.query("stressHistory", columns, null, null, null, null, "id DESC", limit?.toString()).use {
                 while (it.moveToNext()) {
                     entries.add(StressHistoryEntry(Date(it.getLong(0)), it.getDouble(1), it.getInt(2)))
                 }

@@ -1,7 +1,6 @@
 package me.ecogaming.heartratemonitor.fragments
 
 import android.Manifest
-import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -23,14 +22,24 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.MenuHost
 import androidx.core.view.MenuProvider
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.preference.PreferenceManager
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.transition.MaterialFadeThrough
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import me.ecogaming.heartratemonitor.R
 import me.ecogaming.heartratemonitor.database.HeartRateHistory
 import me.ecogaming.heartratemonitor.database.HeartRateHistoryEntry
+import me.ecogaming.heartratemonitor.database.StressHistory
 import me.ecogaming.heartratemonitor.databinding.FragmentHomeBinding
+import me.ecogaming.heartratemonitor.stress.StressCalculator
+import me.ecogaming.heartratemonitor.stress.StressNorm
 import java.util.Date
 
 class HomeFragment : Fragment(), SensorEventListener {
@@ -59,6 +68,12 @@ class HomeFragment : Fragment(), SensorEventListener {
                 measure = false
             }
         }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enterTransition = MaterialFadeThrough()
+        exitTransition = MaterialFadeThrough()
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -102,6 +117,10 @@ class HomeFragment : Fragment(), SensorEventListener {
             viewLifecycleOwner, Lifecycle.State.RESUMED
         )
 
+        binding.tileHeartRate.textTileLabel.setText(R.string.latest_heart_rate)
+        binding.tileStress.textTileLabel.setText(R.string.latest_stress)
+        showLatest()
+
         binding.buttonMeasureHeartRate.setOnClickListener {
             measure = !measure
             if (measure) {
@@ -121,7 +140,8 @@ class HomeFragment : Fragment(), SensorEventListener {
         if (event?.sensor?.type == Sensor.TYPE_HEART_RATE) {
             val heartRate = event.values[0]
             val heartRateInt = heartRate.toInt()
-            binding.textHeartRate.text = getString(R.string.text_heart_rate, heartRateInt.toString())
+            showHeartRate(heartRateInt)
+            binding.pulse.heartRate = heartRateInt
             if (heartRate > 0) {
                 if (average == 0) {
                     date = Date()
@@ -130,7 +150,6 @@ class HomeFragment : Fragment(), SensorEventListener {
                 val sum = values.sum()
                 average = sum / values.size
             }
-            binding.textHeartRateAverage.text = getString(R.string.text_heart_rate_average, average.toString())
         }
     }
 
@@ -151,9 +170,12 @@ class HomeFragment : Fragment(), SensorEventListener {
             values.clear()
             average = 0
             sensorManager.registerListener(this, heartRateSensor, SensorManager.SENSOR_DELAY_NORMAL)
-            binding.textHeartRate.text = getString(R.string.text_heart_rate, "0")
-            binding.textHeartRateAverage.text = getString(R.string.text_heart_rate_average, "0")
-            binding.buttonMeasureHeartRate.text = getString(R.string.button_measure_heart_rate_stop)
+            showHeartRate(0)
+            binding.pulse.heartRate = 0
+            binding.pulse.isMeasuring = true
+            binding.textStatus.setText(R.string.heart_rate_measuring)
+            binding.buttonMeasureHeartRate.setText(R.string.button_measure_heart_rate_stop)
+            binding.buttonMeasureHeartRate.setIconResource(R.drawable.ic_stop)
         } else {
             if (ActivityCompat.shouldShowRequestPermissionRationale(requireActivity(), Manifest.permission.BODY_SENSORS)) {
                 showBodySensorRationale(requireContext())
@@ -166,20 +188,49 @@ class HomeFragment : Fragment(), SensorEventListener {
 
     private fun stopMeasuringHeartRate() {
         sensorManager.unregisterListener(this)
-        binding.textHeartRate.text = getString(R.string.text_heart_rate_idle)
-        binding.textHeartRateAverage.text = ""
-        binding.buttonMeasureHeartRate.text = getString(R.string.button_measure_heart_rate)
+        binding.pulse.isMeasuring = false
+        binding.textStatus.setText(
+            if (average > 0) R.string.heart_rate_result else R.string.text_heart_rate_idle
+        )
+        showHeartRate(average)
+        binding.buttonMeasureHeartRate.setText(R.string.button_measure_heart_rate)
+        binding.buttonMeasureHeartRate.setIconResource(R.drawable.ic_heart)
 
         val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(requireContext())
         if (sharedPreferences.getBoolean("pref_save_history", true) && average > 0) {
             val entry = HeartRateHistoryEntry(date, average)
             heartRateHistory.pushValue(entry)
+            showLatest()
+        }
+    }
+
+    /** Shows a heart instead of the value while it is 0. */
+    private fun showHeartRate(heartRate: Int) {
+        binding.imageHero.isVisible = heartRate <= 0
+        binding.textHero.isVisible = heartRate > 0
+        binding.textHeroCaption.isVisible = heartRate > 0
+        binding.textHero.text = heartRate.toString()
+        binding.textHeroCaption.setText(R.string.unit_bpm)
+    }
+
+    /** The view has to exist, because the values are loaded in the background. */
+    private fun showLatest() {
+        val norm = StressNorm.of(PreferenceManager.getDefaultSharedPreferences(requireContext()))
+        val stressHistory = StressHistory(requireContext())
+        viewLifecycleOwner.lifecycleScope.launch {
+            val (heartRate, stress) = withContext(Dispatchers.IO) {
+                heartRateHistory.queryList(1).firstOrNull()?.heartRateValue to
+                        stressHistory.queryList(1).firstOrNull()?.let { StressCalculator.score(it.rmssd, norm) }
+            }
+            binding.groupLatest.isVisible = heartRate != null || stress != null
+            binding.tileHeartRate.textTileValue.text = heartRate?.toString() ?: "–"
+            binding.tileStress.textTileValue.text = stress?.toString() ?: "–"
         }
     }
 
     private fun showBodySensorRationale(context: Context) {
-        val builder: AlertDialog.Builder = AlertDialog.Builder(context)
-        builder.setTitle(R.string.body_sensors_permission_dialog_title)
+        MaterialAlertDialogBuilder(context)
+            .setTitle(R.string.body_sensors_permission_dialog_title)
             .setMessage(R.string.body_sensors_permission_dialog_message)
             .setPositiveButton(R.string.body_sensors_permission_dialog_go_to_settings) { _, _ ->
                 // Open app settings

@@ -1,10 +1,13 @@
 package me.ecogaming.heartratemonitor
 
 import android.os.Bundle
-import android.view.View
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.view.WindowCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
+import androidx.core.view.updatePadding
 import androidx.navigation.findNavController
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.NavigationUI
@@ -12,6 +15,7 @@ import androidx.navigation.ui.NavigationUiSaveStateControl
 import androidx.navigation.ui.navigateUp
 import androidx.navigation.ui.setupActionBarWithNavController
 import androidx.preference.PreferenceManager
+import com.google.android.material.color.DynamicColors
 import com.google.android.material.navigation.NavigationBarView
 import me.ecogaming.heartratemonitor.databinding.ActivityMainBinding
 
@@ -23,8 +27,6 @@ class MainActivity : AppCompatActivity() {
 
     @OptIn(NavigationUiSaveStateControl::class)
     override fun onCreate(savedInstanceState: Bundle?) {
-        WindowCompat.setDecorFitsSystemWindows(window, false)
-
         val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this /* Activity context */)
         val amoledTheme = sharedPreferences.getBoolean("pref_amoled_theme", false)
         when (sharedPreferences.getString("theme", "system")) {
@@ -32,10 +34,14 @@ class MainActivity : AppCompatActivity() {
             "light" -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
             "dark" -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
         }
+        if (sharedPreferences.getBoolean("pref_dynamic_colors", true)) {
+            DynamicColors.applyToActivityIfAvailable(this)
+        }
         if (amoledTheme) {
-            setTheme(R.style.Theme_HeartRateMonitorAMOLED)
+            theme.applyStyle(R.style.ThemeOverlay_HeartRateMonitor_Amoled, true)
         }
 
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
         binding = ActivityMainBinding.inflate(layoutInflater)
@@ -61,10 +67,21 @@ class MainActivity : AppCompatActivity() {
         NavigationUI.setupWithNavController(navView, navController, false)
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
-            binding.bottomNavigationView.visibility = when (destination.id) {
-                R.id.settingsFragment, R.id.aboutFragment -> View.GONE
-                else -> View.VISIBLE
+            binding.bottomNavigationView.isVisible = when (destination.id) {
+                R.id.settingsFragment, R.id.aboutFragment -> false
+                else -> true
             }
+            ViewCompat.requestApplyInsets(binding.root)
+        }
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.coordinator) { view, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            // The navigation bar already keeps the distance to the bottom
+            val bottom = if (binding.bottomNavigationView.isVisible) 0 else bars.bottom
+            view.updatePadding(left = bars.left, right = bars.right, bottom = bottom)
+            insets
         }
     }
 

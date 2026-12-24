@@ -1,13 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
-    <color name="stress_low">#FF43A047</color>
-    <color name="stress_medium">#FFFDD835</color>
-    <color name="stress_high">#FFE53935</color>
+    <!-- Material 3 colour roles, used if dynamic colours are off or not available -->
+    <color name="md_primary">#64558F</color>
+    <color name="md_on_primary">#FFFFFF</color>
+    <color name="md_primary_container">#E8DDFF</color>
+    <color name="md_on_primary_container">#4C3E75</color>
+    <color name="md_inverse_primary">#CFBDFE</color>
+    <color name="md_secondary">#625B71</color>
+    <color name="md_on_secondary">#FFFFFF</color>
+    <color name="md_secondary_container">#E8DEF8</color>
+    <color name="md_on_secondary_container">#4A4458</color>
+    <color name="md_tertiary">#7D5260</color>
+    <color name="md_on_tertiary">#FFFFFF</color>
+    <color name="md_tertiary_container">#FFD9E3</color>
+    <color name="md_on_tertiary_container">#633B49</color>
+    <color name="md_error">#BA1A1A</color>
+    <color name="md_on_error">#FFFFFF</color>
+    <color name="md_error_container">#FFDAD6</color>
+    <color name="md_on_error_container">#93000A</color>
+    <color name="md_background">#FDF7FF</color>
+    <color name="md_on_background">#1D1B20</color>
+    <color name="md_surface">#FDF7FF</color>
+    <color name="md_on_surface">#1D1B20</color>
+    <color name="md_surface_variant">#E7E0EC</color>
+    <color name="md_on_surface_variant">#49454E</color>
+    <color name="md_inverse_surface">#322F35</color>
+    <color name="md_inverse_on_surface">#F5EFF7</color>
+    <color name="md_outline">#7A757F</color>
+    <color name="md_outline_variant">#CAC4CF</color>
+    <color name="md_surface_bright">#FDF7FF</color>
+    <color name="md_surface_dim">#DED8E0</color>
+    <color name="md_surface_container">#F2ECF4</color>
+    <color name="md_surface_container_low">#F8F2FA</color>
+    <color name="md_surface_container_lowest">#FFFFFF</color>
+    <color name="md_surface_container_high">#ECE6EE</color>
+    <color name="md_surface_container_highest">#E6E1E9</color>
+
+    <color name="stress_relaxed">#FF1EA7FD</color>
+    <color name="stress_low">#FF6CCB2F</color>
+    <color name="stress_moderate">#FFFFC21A</color>
+    <color name="stress_high">#FFFF8A1F</color>
 </resources>

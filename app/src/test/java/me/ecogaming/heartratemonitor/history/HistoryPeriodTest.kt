@@ -54,6 +54,21 @@ class HistoryPeriodTest {
     }
 
     @Test
+    fun listsAllDaysUntilNow() {
+        val measurements = listOf(
+            Measurement(time("2026-12-24 00:00"), 10), Measurement(time("2026-12-24 23:00"), 21),
+            Measurement(time("2026-10-01 12:00"), 50)
+        )
+        // Includes the end of daylight saving time
+        val days = DaySummary.of(measurements, time("2026-12-24 23:30"), berlin)
+        assertEquals(85, days.size)
+        assertEquals("2026-10-01 00:00", format.format(days.first().start))
+        assertEquals("2026-12-24 00:00", format.format(days.last().start))
+        assertEquals(listOf(50, 16), days.mapNotNull { it.average })
+        assertEquals(14, DaySummary.of(emptyList(), time("2026-12-24 23:30"), berlin).size)
+    }
+
+    @Test
     fun showsSingleMeasurementsOfDay() {
         val points = period(HistoryRange.DAY, "2026-12-24 12:00").chartPoints(
             listOf(Measurement(time("2026-12-24 18:00"), 60), Measurement(time("2026-12-24 06:00"), 20))

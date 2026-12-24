@@ -1,15 +1,33 @@
 package me.ecogaming.heartratemonitor.stress
 
+import androidx.annotation.ColorRes
+import androidx.annotation.StringRes
+import me.ecogaming.heartratemonitor.R
 import kotlin.math.abs
 import kotlin.math.ln
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
-enum class StressLevel(val minScore: Int) {
-    LOW(0), MEDIUM(34), HIGH(67);
+enum class StressLevel(val minScore: Int, @StringRes val label: Int, @ColorRes val color: Int) {
+    RELAXED(0, R.string.level_relaxed, R.color.stress_relaxed),
+    LOW(25, R.string.level_low, R.color.stress_low),
+    MODERATE(50, R.string.level_moderate, R.color.stress_moderate),
+    HIGH(75, R.string.level_high, R.color.stress_high);
 
     companion object {
-        fun of(score: Int) = values().last { score >= it.minScore || it == LOW }
+        fun of(score: Int) = values().last { score >= it.minScore || it == RELAXED }
+
+        /** Share of each level, rounded so that the sum is 100. */
+        fun percentages(scores: List<Int>): Map<StressLevel, Int> {
+            val counts = scores.groupingBy { of(it) }.eachCount()
+            if (counts.isEmpty()) return values().associateWith { 0 }
+            val percentages = values().associateWith { counts.getOrDefault(it, 0) * 100 / scores.size }.toMutableMap()
+            // Round up where most was cut off
+            values().sortedByDescending { counts.getOrDefault(it, 0) * 100 % scores.size }
+                .take(100 - percentages.values.sum())
+                .forEach { percentages[it] = percentages.getValue(it) + 1 }
+            return percentages
+        }
     }
 }
 

@@ -1,10 +1,12 @@
 <PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <PreferenceCategory
+        app:iconSpaceReserved="false"
         app:key="appearance_category"
         app:title="@string/settings_appearance">
 
         <ListPreference
+            app:iconSpaceReserved="false"
             app:defaultValue="system"
             app:entries="@array/theme_entries"
             app:entryValues="@array/theme_values"
@@ -13,6 +15,14 @@
             app:useSimpleSummaryProvider="true" />
 
         <SwitchPreferenceCompat
+            app:iconSpaceReserved="false"
+            app:defaultValue="true"
+            app:key="pref_dynamic_colors"
+            app:summary="@string/dynamic_colors_summary"
+            app:title="@string/dynamic_colors" />
+
+        <SwitchPreferenceCompat
+            app:iconSpaceReserved="false"
             app:defaultValue="false"
             app:key="pref_amoled_theme"
             app:summary="@string/amoled_theme_summary"
@@ -21,25 +31,30 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+        app:iconSpaceReserved="false"
         app:key="history_category"
         app:title="@string/settings_history">
 
         <SwitchPreferenceCompat
-            app:defaultValue="false"
+            app:iconSpaceReserved="false"
+            app:defaultValue="true"
             app:key="pref_save_history"
             app:title="@string/save_history" />
 
     </PreferenceCategory>
 
     <PreferenceCategory
+        app:iconSpaceReserved="false"
         app:key="stress_category"
         app:title="@string/stress_view">
 
         <Preference
+            app:iconSpaceReserved="false"
             app:selectable="false"
             app:summary="@string/settings_stress_summary" />
 
         <ListPreference
+            app:iconSpaceReserved="false"
             app:defaultValue=""
             app:entries="@array/age_entries"
             app:entryValues="@array/age_values"
@@ -48,6 +63,7 @@
             app:useSimpleSummaryProvider="true" />
 
         <ListPreference
+            app:iconSpaceReserved="false"
             app:defaultValue=""
             app:entries="@array/sex_entries"
             app:entryValues="@array/sex_values"

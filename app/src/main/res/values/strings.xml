@@ -7,7 +7,6 @@
 
     <string name="text_heart_rate_idle">Press button to start measuring</string>
     <string name="text_heart_rate" translatable="false">%1$s bpm</string>
-    <string name="text_heart_rate_average">Average: %1$s bpm</string>
     <string name="button_measure_heart_rate">Measure</string>
     <string name="button_measure_heart_rate_stop">Stop measuring</string>
 
@@ -38,11 +37,6 @@
     <string name="stress_poor_signal">The signal was too weak or irregular. Cover the sensor with light, steady pressure and try again.</string>
     <string name="stress_no_data">Your phone does not give this app access to the raw sensor data required to measure stress.</string>
     <string name="stress_unsupported">Your phone does not offer a sensor that reports single heart beats, which is required to measure stress.</string>
-    <string name="stress_level_low">Low stress</string>
-    <string name="stress_level_medium">Medium stress</string>
-    <string name="stress_level_high">High stress</string>
-    <string name="stress_details">Stress: %1$d/100\nHeart rate variability (RMSSD): %2$d ms\nHeart rate: %3$d bpm</string>
-    <string name="stress_average">Your average: %1$d/100</string>
     <string name="stress_disclaimer">This is a rough estimate based on heart rate variability, not a medical diagnosis. Results are not comparable to Samsung Health.</string>
 
     <string name="heart_rate">Heart rate</string>
@@ -60,7 +54,6 @@
     <string name="chart_selection">%1$s: %2$d</string>
     <string name="chart_selection_range">%1$s: average %2$d (%3$d–%4$d)</string>
     <string name="chart_description">Chart of the measurements listed below</string>
-    <string name="history_entry_time">%1$s, %2$s</string>
     <string name="stress_set_age">Set your age in the settings to compare with people like you.</string>
     <string name="settings_stress_summary">Heart rate variability declines with age. With your age group and sex, your stress is rated compared to typical values, also for past measurements.</string>
     <string name="settings_age">Age group</string>
@@ -70,4 +63,23 @@
     <string name="age_over_64">65 and older</string>
     <string name="sex_female">Female</string>
     <string name="sex_male">Male</string>
+    <string name="unit_bpm">bpm</string>
+    <string name="heart_rate_measuring">Keep your finger on the sensor</string>
+    <string name="heart_rate_result">Your average heart rate</string>
+    <string name="latest_heart_rate">Last heart rate</string>
+    <string name="latest_stress">Last stress</string>
+    <string name="variability">Variability (ms)</string>
+    <string name="your_average">Your average</string>
+    <string name="seconds_left">%1$d s</string>
+    <string name="level_low">Low</string>
+    <string name="level_high">High</string>
+    <string name="out_of_100">of 100</string>
+    <string name="dynamic_colors">Dynamic colors</string>
+    <string name="dynamic_colors_summary">Use the colors of your wallpaper</string>
+    <string name="level_relaxed">Relaxed</string>
+    <string name="level_moderate">Moderate</string>
+    <string name="level_percentage">%1$s %2$d %%</string>
+    <string name="latest_time">Latest %1$s</string>
+    <string name="daily_average">Daily avg.</string>
+    <string name="stress_through_day">Stress through the day</string>
 </resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material 3 colour roles, used if dynamic colours are off or not available -->
+    <color name="md_primary">#CFBDFE</color>
+    <color name="md_on_primary">#35275D</color>
+    <color name="md_primary_container">#4C3E75</color>
+    <color name="md_on_primary_container">#E8DDFF</color>
+    <color name="md_inverse_primary">#64558F</color>
+    <color name="md_secondary">#CBC2DC</color>
+    <color name="md_on_secondary">#332D41</color>
+    <color name="md_secondary_container">#4A4458</color>
+    <color name="md_on_secondary_container">#E8DEF8</color>
+    <color name="md_tertiary">#EFB8C8</color>
+    <color name="md_on_tertiary">#4A2532</color>
+    <color name="md_tertiary_container">#633B49</color>
+    <color name="md_on_tertiary_container">#FFD9E3</color>
+    <color name="md_error">#FFB4AB</color>
+    <color name="md_on_error">#690005</color>
+    <color name="md_error_container">#93000A</color>
+    <color name="md_on_error_container">#FFDAD6</color>
+    <color name="md_background">#141218</color>
+    <color name="md_on_background">#E6E1E9</color>
+    <color name="md_surface">#141218</color>
+    <color name="md_on_surface">#E6E1E9</color>
+    <color name="md_surface_variant">#49454E</color>
+    <color name="md_on_surface_variant">#CAC4CF</color>
+    <color name="md_inverse_surface">#E6E1E9</color>
+    <color name="md_inverse_on_surface">#322F35</color>
+    <color name="md_outline">#948F99</color>
+    <color name="md_outline_variant">#49454E</color>
+    <color name="md_surface_bright">#3B383E</color>
+    <color name="md_surface_dim">#141218</color>
+    <color name="md_surface_container">#211F24</color>
+    <color name="md_surface_container_low">#1D1B20</color>
+    <color name="md_surface_container_lowest">#0F0D13</color>
+    <color name="md_surface_container_high">#2B292F</color>
+    <color name="md_surface_container_highest">#36343A</color>
+</resources>

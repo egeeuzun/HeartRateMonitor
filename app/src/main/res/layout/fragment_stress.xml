@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -11,28 +12,98 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="16dp">
+
+        <FrameLayout
+            android:layout_width="@dimen/hero_size"
+            android:layout_height="@dimen/hero_size">
+
+            <me.ecogaming.heartratemonitor.widget.PulseView
+                android:id="@+id/pulse"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_margin="@dimen/hero_shape_margin" />
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/progress_stress"
+                style="@style/Widget.Material3Expressive.CircularProgressIndicator.Wavy"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:max="1000"
+                android:visibility="invisible"
+                app:indicatorSize="272dp"
+                app:trackThickness="8dp"
+                app:waveAmplitude="4dp"
+                app:waveSpeed="24dp"
+                app:wavelength="40dp" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/image_hero"
+                    android:layout_width="88dp"
+                    android:layout_height="88dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_heart"
+                    app:tint="?attr/colorOnPrimaryContainer" />
+
+                <TextView
+                    android:id="@+id/text_hero"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:textAppearance="?attr/textAppearanceDisplayLargeEmphasized"
+                    android:textColor="?attr/colorOnPrimaryContainer"
+                    android:textSize="72sp"
+                    android:visibility="gone"
+                    tools:text="72" />
+
+                <TextView
+                    android:id="@+id/text_hero_caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?attr/textAppearanceTitleMediumEmphasized"
+                    android:textColor="?attr/colorOnPrimaryContainer"
+                    android:visibility="gone"
+                    tools:text="@string/unit_bpm" />
+            </LinearLayout>
+        </FrameLayout>
 
         <TextView
             android:id="@+id/text_stress_status"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="16dp"
             android:gravity="center"
             android:text="@string/stress_idle"
-            android:textSize="22sp" />
+            android:textAppearance="?attr/textAppearanceTitleLargeEmphasized"
+            android:textColor="?attr/colorOnSurface" />
 
         <TextView
-            android:id="@+id/text_stress_heart_rate"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" />
-
-        <ProgressBar
-            android:id="@+id/progress_stress"
-            style="?android:attr/progressBarStyleHorizontal"
+            android:id="@+id/text_stress_hint"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:visibility="gone" />
+
+        <me.ecogaming.heartratemonitor.stress.StressBarView
+            android:id="@+id/bar_stress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="8dp"
             android:layout_marginTop="16dp"
+            android:importantForAccessibility="no"
             android:visibility="gone" />
 
         <LinearLayout
@@ -40,36 +111,52 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:orientation="vertical"
+            android:baselineAligned="false"
             android:visibility="gone">
 
-            <me.ecogaming.heartratemonitor.stress.StressGaugeView
-                android:id="@+id/gauge_stress"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:importantForAccessibility="no" />
+            <include
+                android:id="@+id/tile_variability"
+                layout="@layout/view_stat_tile"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1" />
 
-            <TextView
-                android:id="@+id/text_stress_details"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:gravity="center" />
+            <include
+                android:id="@+id/tile_heart_rate"
+                layout="@layout/view_stat_tile"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp" />
+
+            <include
+                android:id="@+id/tile_average"
+                layout="@layout/view_stat_tile"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp" />
         </LinearLayout>
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/button_measure_stress"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:text="@string/button_measure_heart_rate" />
-
-        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
+            android:layout_marginTop="24dp"
+            android:text="@string/button_measure_heart_rate"
+            app:icon="@drawable/ic_stress"
+            app:iconGravity="textStart"
+            app:materialSizeOverlay="@style/SizeOverlay.Material3Expressive.Button.Medium" />
+
+        <TextView
+            android:id="@+id/text_stress_disclaimer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="16dp"
             android:gravity="center"
             android:text="@string/stress_disclaimer"
-            android:textSize="12sp" />
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="?attr/colorOnSurfaceVariant" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

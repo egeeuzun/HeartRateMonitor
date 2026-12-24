@@ -7,9 +7,13 @@ import java.util.Date
 class HeartRateHistoryEntry(val dateTime: Date, val heartRateValue: Int) {
 
     companion object {
+        /** Creating a format is slow, so use the same one for several entries. */
         @SuppressLint("SimpleDateFormat")
-        fun createWithString(dateTimeString: String, heartRateValue: Int): HeartRateHistoryEntry {
-            val format = SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
+        fun createFormat() = SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
+
+        fun createWithString(
+            dateTimeString: String, heartRateValue: Int, format: SimpleDateFormat = createFormat()
+        ): HeartRateHistoryEntry {
             val date: Date = format.parse(dateTimeString) as Date
             return HeartRateHistoryEntry(date, heartRateValue)
         }
