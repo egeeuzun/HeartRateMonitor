@@ -77,5 +77,5 @@
     <string name="history_saving_turn_on">Aç</string>
     <string name="heart_rate_not_detected">Nabız algılanamadı, hiçbir şey kaydedilmedi. Parmağını sensörden çekmeden tekrar dene.</string>
     <string name="saving_failed">Ölçüm kaydedilemedi.</string>
-    <string name="about_description">Telefonundaki nabız sensörüyle nabzını ve stresini ölçer. Bütün ölçümler telefonunda kalır.\n\nSamsung Galaxy S7, S8, S9 ve S10 gibi nabız sensörü olan telefonlarda çalışır.\n\nEco-Gaming\'in HeartRateMonitor uygulamasına dayanır, GPL-3.0 ile lisanslanmıştır.\n\nhttps://github.com/Eco-Gaming/HeartRateMonitor</string>
+    <string name="about_description">Telefonundaki nabız sensörüyle nabzını ve stresini ölçer. Bütün ölçümler telefonunda kalır.\n\nSamsung Galaxy S7, S8, S9 ve S10 gibi nabız sensörü olan telefonlarda çalışır.\n\nBu, Eco-Gaming\'in HeartRateMonitor uygulamasının değiştirilmiş bir sürümüdür. Son değişiklik: Aralık 2026. Stres ölçümü, geçmiş ve tasarım eklendi veya değiştirildi.\n\nGPL-3.0 ile lisanslanmıştır, hiçbir garanti verilmez:\nhttps://www.gnu.org/licenses/gpl-3.0.html\n\nOrijinal kaynak kodu:\nhttps://github.com/Eco-Gaming/HeartRateMonitor</string>
 </resources>

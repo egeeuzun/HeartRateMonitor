@@ -79,5 +79,5 @@
     <string name="heart_rate_not_detected">Es wurde kein Puls erkannt und nichts gespeichert. Versuche es erneut und lass den Finger auf dem Sensor.</string>
     <string name="saving_failed">Die Messung konnte nicht gespeichert werden.</string>
     <string name="app_name">Puls</string>
-    <string name="about_description">Misst Puls und Stress mit dem Pulssensor deines Handys. Alle Messungen bleiben auf deinem Handy.\n\nFunktioniert mit Handys, die einen eingebauten Pulssensor haben, z. B. Samsung Galaxy S7, S8, S9 und S10.\n\nBasiert auf HeartRateMonitor von Eco-Gaming, lizenziert unter GPL-3.0.\n\nhttps://github.com/Eco-Gaming/HeartRateMonitor</string>
+    <string name="about_description">Misst Puls und Stress mit dem Pulssensor deines Handys. Alle Messungen bleiben auf deinem Handy.\n\nFunktioniert mit Handys, die einen eingebauten Pulssensor haben, z. B. Samsung Galaxy S7, S8, S9 und S10.\n\nDies ist eine veränderte Version von HeartRateMonitor von Eco-Gaming, zuletzt geändert im Dezember 2026. Stressmessung, Verlauf und Design wurden hinzugefügt oder geändert.\n\nLizenziert unter GPL-3.0, ohne jede Garantie:\nhttps://www.gnu.org/licenses/gpl-3.0.html\n\nUrsprünglicher Quellcode:\nhttps://github.com/Eco-Gaming/HeartRateMonitor</string>
 </resources>

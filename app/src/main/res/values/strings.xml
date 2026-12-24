@@ -14,7 +14,7 @@
     <string name="body_sensors_permission_dialog_go_to_settings">Go to Settings</string>
     <string name="cancel">Cancel</string>
 
-    <string name="about_description">Measures your heart rate and stress with the heart rate sensor of your phone. All measurements stay on your phone.\n\nIt works with phones that have an integrated heart rate sensor, like the Samsung Galaxy S7, S8, S9 and S10.\n\nBased on HeartRateMonitor by Eco-Gaming, licensed under GPL-3.0.\n\nhttps://github.com/Eco-Gaming/HeartRateMonitor</string>
+    <string name="about_description">Measures your heart rate and stress with the heart rate sensor of your phone. All measurements stay on your phone.\n\nIt works with phones that have an integrated heart rate sensor, like the Samsung Galaxy S7, S8, S9 and S10.\n\nThis is a modified version of HeartRateMonitor by Eco-Gaming, last changed in December 2026. Stress measurement, the history and the design were added or changed.\n\nLicensed under GPL-3.0, without any warranty:\nhttps://www.gnu.org/licenses/gpl-3.0.html\n\nOriginal source code:\nhttps://github.com/Eco-Gaming/HeartRateMonitor</string>
 
     <string name="settings_appearance">Appearance</string>
     <string name="settings_theme">Theme</string>
