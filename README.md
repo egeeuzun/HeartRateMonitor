@@ -1,6 +1,6 @@
 # Pulse – Heart Rate & Stress Monitor
 
-[![Build](https://github.com/egeeuzun/HeartRateMonitor/actions/workflows/build.yml/badge.svg?branch=stress-measurement)](https://github.com/egeeuzun/HeartRateMonitor/actions/workflows/build.yml)
+[![Build](https://github.com/egeeuzun/HeartRateMonitor/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/egeeuzun/HeartRateMonitor/actions/workflows/build.yml)
 
 An open source Android app that measures your heart rate and stress with the heart rate sensor built into your phone. All measurements stay on your phone.
 
