@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace 'me.ecogaming.heartratemonitor'
+    namespace 'me.egeeuzun.heartratemonitor'
     compileSdk 36
 
     defaultConfig {
-        applicationId "me.ecogaming.heartratemonitor"
+        applicationId "me.egeeuzun.heartratemonitor"
         minSdk 24
         targetSdk 34
         versionCode 2

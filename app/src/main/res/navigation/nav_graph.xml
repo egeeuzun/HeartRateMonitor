@@ -12,19 +12,19 @@
 
     <fragment
         android:id="@+id/homeFragment"
-        android:name="me.ecogaming.heartratemonitor.fragments.HomeFragment"
+        android:name="me.egeeuzun.heartratemonitor.fragments.HomeFragment"
         android:label="@string/heart_rate"
         tools:layout="@layout/fragment_home" >
     </fragment>
     <fragment
         android:id="@+id/aboutFragment"
-        android:name="me.ecogaming.heartratemonitor.fragments.AboutFragment"
+        android:name="me.egeeuzun.heartratemonitor.fragments.AboutFragment"
         android:label="@string/about_view"
         tools:layout="@layout/fragment_about" >
     </fragment>
     <fragment
         android:id="@+id/settingsFragment"
-        android:name="me.ecogaming.heartratemonitor.fragments.SettingsFragment"
+        android:name="me.egeeuzun.heartratemonitor.fragments.SettingsFragment"
         android:label="@string/settings_view" >
         <action
             android:id="@+id/action_settingsFragment_to_aboutFragment"
@@ -32,7 +32,7 @@
     </fragment>
     <fragment
         android:id="@+id/historyFragment"
-        android:name="me.ecogaming.heartratemonitor.fragments.HistoryFragment"
+        android:name="me.egeeuzun.heartratemonitor.fragments.HistoryFragment"
         android:label="@string/history_view"
         tools:layout="@layout/fragment_history" >
         <action
@@ -41,7 +41,7 @@
     </fragment>
     <fragment
         android:id="@+id/historyChartsFragment"
-        android:name="me.ecogaming.heartratemonitor.fragments.HistoryChartsFragment"
+        android:name="me.egeeuzun.heartratemonitor.fragments.HistoryChartsFragment"
         android:label="{title}"
         tools:layout="@layout/fragment_history_charts" >
         <argument
@@ -53,7 +53,7 @@
     </fragment>
     <fragment
         android:id="@+id/stressFragment"
-        android:name="me.ecogaming.heartratemonitor.fragments.StressFragment"
+        android:name="me.egeeuzun.heartratemonitor.fragments.StressFragment"
         android:label="@string/stress_view"
         tools:layout="@layout/fragment_stress" />
 </navigation>

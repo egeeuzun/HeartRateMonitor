@@ -118,7 +118,7 @@
                 android:textAppearance="?attr/textAppearanceBodyMedium"
                 android:textColor="?attr/colorOnSurfaceVariant" />
 
-            <me.ecogaming.heartratemonitor.stress.StressBarView
+            <me.egeeuzun.heartratemonitor.stress.StressBarView
                 android:id="@+id/bar_stress"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -180,14 +180,14 @@
                 android:textAppearance="?attr/textAppearanceTitleSmallEmphasized"
                 android:textColor="?attr/colorOnSurface" />
 
-            <me.ecogaming.heartratemonitor.history.HistoryChartView
+            <me.egeeuzun.heartratemonitor.history.HistoryChartView
                 android:id="@+id/chart_history"
                 android:layout_width="match_parent"
                 android:layout_height="220dp"
                 android:layout_marginTop="8dp"
                 android:contentDescription="@string/chart_description" />
 
-            <me.ecogaming.heartratemonitor.stress.StressDistributionView
+            <me.egeeuzun.heartratemonitor.stress.StressDistributionView
                 android:id="@+id/distribution_stress"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
