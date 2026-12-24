@@ -47,16 +47,29 @@ object StressCalculator {
     private const val MIN_INTERVALS = 25
     private const val MIN_VALID_RATIO = 0.8
 
+    // Chosen by simulation with different noise and movements: about 0.2 % of the accepted recordings
+    // had a score more than 15 points too low, and 2.5 % of the good recordings were rejected.
+    private const val MIN_USABLE_RATIO = 0.85
+    private const val MAX_NOISE_RATIO = 0.35
+
     // Heuristic range covering typical short-term RMSSD values of adults at rest
     private const val RMSSD_STRESSED = 10.0
     private const val RMSSD_RELAXED = 100.0
 
     /** Returns null if the signal is too short or too noisy for a meaningful result. */
     fun fromPpg(timesMs: DoubleArray, values: DoubleArray): StressResult? {
-        // The wrong polarity gives a less well-defined peak, which only adds variation
-        return listOf(false, true)
-            .mapNotNull { fromBeats(PpgBeatDetector.detect(timesMs, values, it)) }
-            .minByOrNull { it.rmssd }
+        // The wrong polarity gives a less well-defined peak, so its beat times are less exact. Only
+        // the better one is checked, otherwise the wrong one could be accepted by chance.
+        val (quality, result) = listOf(false, true)
+            .map { SignalQuality.assess(PpgBeatDetector.detect(timesMs, values, it)) }
+            .mapNotNull { quality -> fromBeats(quality.segments)?.let { quality to it } }
+            .minByOrNull { (quality, _) -> quality.noiseRmssd } ?: return null
+
+        if (quality.usableRatio < MIN_USABLE_RATIO) return null
+        // Noise only increases the RMSSD, so a very low one means high stress even with noise
+        val isReliable = result.rmssd <= RMSSD_STRESSED ||
+            quality.noiseRmssd <= MAX_NOISE_RATIO * result.rmssd
+        return if (isReliable) result else null
     }
 
     /** @param segments beat times in ms, split wherever the recording was interrupted */

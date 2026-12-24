@@ -33,7 +33,7 @@
     <string name="stress_view">Stress</string>
     <string name="stress_idle">Sit still, relax and press Measure</string>
     <string name="stress_measuring">Measuring for one minute. Keep your finger on the sensor, do not move or talk.</string>
-    <string name="stress_poor_signal">The signal was too weak or irregular. Cover the sensor with light, steady pressure and try again. Nothing was saved.</string>
+    <string name="stress_poor_signal">The signal was weak, nothing was saved. Place your finger fully on the sensor, keep it still and try again.</string>
     <string name="stress_no_data">Your phone does not give this app access to the raw sensor data required to measure stress.</string>
     <string name="stress_unsupported">Your phone does not offer a sensor that reports single heart beats, which is required to measure stress.</string>
     <string name="stress_disclaimer">This is a rough estimate based on heart rate variability, not a medical diagnosis. Results are not comparable to Samsung Health.</string>

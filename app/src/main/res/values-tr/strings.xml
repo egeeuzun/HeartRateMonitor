@@ -25,7 +25,7 @@
     <string name="stress_view">Stres</string>
     <string name="stress_idle">Rahatça otur, gevşe ve Ölç\'e dokun</string>
     <string name="stress_measuring">Ölçüm bir dakika sürer. Parmağını sensörden çekme, hareket etme ve konuşma.</string>
-    <string name="stress_poor_signal">Sinyal çok zayıf veya düzensizdi, hiçbir şey kaydedilmedi. Sensörü hafif ve sabit bir baskıyla kapatıp tekrar dene.</string>
+    <string name="stress_poor_signal">Sinyal zayıftı, hiçbir şey kaydedilmedi. Parmağınızı sensöre tam yerleştirin, sabit tutun ve tekrar deneyin.</string>
     <string name="stress_no_data">Telefonun, stres ölçümü için gereken ham sensör verisini bu uygulamaya vermiyor.</string>
     <string name="stress_unsupported">Telefonunda tek tek kalp atışlarını bildiren bir sensör yok. Stres ölçümü için bu gerekli.</string>
     <string name="stress_disclaimer">Kalp atış hızı değişkenliğine dayalı kaba bir tahmindir, tıbbi teşhis değildir. Sonuçlar Samsung Health ile karşılaştırılamaz.</string>

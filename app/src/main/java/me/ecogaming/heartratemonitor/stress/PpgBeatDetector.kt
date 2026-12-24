@@ -10,21 +10,29 @@ import kotlin.math.min
 object PpgBeatDetector {
 
     private const val RATE_HZ = 100
-    private const val STEP_MS = 1000.0 / RATE_HZ
+    internal const val STEP_MS = 1000.0 / RATE_HZ
     private const val MIN_INPUT_RATE_HZ = 20.0
     private const val MAX_GAP_MS = 200.0
     private const val MIN_SEGMENT_MS = 3000.0
     private const val MIN_BEAT_DISTANCE_MS = 300.0
 
     /**
-     * Returns the beat times in ms, split into uninterrupted segments.
+     * An uninterrupted part of the recording.
+     *
+     * @param signal filtered signal with one value every [STEP_MS]
+     * @param peaks positions of the beats in the signal, between two values if necessary
+     */
+    class Segment(val startMs: Double, val signal: DoubleArray, val peaks: DoubleArray)
+
+    /**
+     * Returns the beats, split into uninterrupted segments.
      *
      * @param timesMs strictly increasing sample times
      * @param inverted look for valleys instead of peaks, as polarity differs between sensors
      */
-    fun detect(timesMs: DoubleArray, values: DoubleArray, inverted: Boolean): List<DoubleArray> {
+    fun detect(timesMs: DoubleArray, values: DoubleArray, inverted: Boolean): List<Segment> {
         require(timesMs.size == values.size)
-        val segments = ArrayList<DoubleArray>()
+        val segments = ArrayList<Segment>()
         var start = 0
         for (i in 1..timesMs.size) {
             if (i == timesMs.size || timesMs[i] - timesMs[i - 1] > MAX_GAP_MS) {
@@ -42,7 +50,7 @@ object PpgBeatDetector {
 
     private fun detectSegment(
         timesMs: DoubleArray, values: DoubleArray, start: Int, end: Int, inverted: Boolean
-    ): DoubleArray {
+    ): Segment {
         val raw = resample(timesMs, values, start, end)
         if (inverted) {
             for (i in raw.indices) raw[i] = -raw[i]
@@ -73,23 +81,23 @@ object PpgBeatDetector {
 
             var peak = blockStart
             for (j in blockStart until i) if (signal[j] > signal[peak]) peak = j
-            val time = timesMs[start] + (peak + peakOffset(signal, peak)) * STEP_MS
+            val position = peak + peakOffset(signal, peak)
             if (lastPeak >= 0 && (peak - lastPeak) * STEP_MS < MIN_BEAT_DISTANCE_MS) {
                 // Two peaks within one beat, keep the larger one
                 if (signal[peak] > signal[lastPeak]) {
-                    beats[beats.size - 1] = time
+                    beats[beats.size - 1] = position
                     lastPeak = peak
                 }
             } else {
-                beats.add(time)
+                beats.add(position)
                 lastPeak = peak
             }
         }
-        return beats.toDoubleArray()
+        return Segment(timesMs[start], signal, beats.toDoubleArray())
     }
 
     /** Fits a parabola through the peak to get a better resolution than the sample rate. */
-    private fun peakOffset(signal: DoubleArray, i: Int): Double {
+    internal fun peakOffset(signal: DoubleArray, i: Int): Double {
         if (i == 0 || i == signal.size - 1) return 0.0
         val curvature = signal[i - 1] - 2 * signal[i] + signal[i + 1]
         if (curvature >= 0) return 0.0

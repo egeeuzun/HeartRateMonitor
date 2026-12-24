@@ -30,6 +30,10 @@ android {
     kotlinOptions {
         jvmTarget = '1.8'
     }
+    androidResources {
+        // Lists the translations in the "App languages" settings of Android 13 and newer
+        generateLocaleConfig true
+    }
     buildFeatures {
         viewBinding true
     }
