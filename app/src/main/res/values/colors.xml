@@ -40,4 +40,9 @@
     <color name="stress_low">#FF6CCB2F</color>
     <color name="stress_moderate">#FFFFC21A</color>
     <color name="stress_high">#FFFF8A1F</color>
+
+    <!-- Launcher icon, the same in light and dark theme -->
+    <color name="ic_launcher_background">#E8DDFF</color>
+    <color name="ic_launcher_cookie">#64558F</color>
+    <color name="ic_launcher_heart">#FFD9E3</color>
 </resources>
