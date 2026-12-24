@@ -19,7 +19,7 @@
             android:layout_width="@dimen/hero_size"
             android:layout_height="@dimen/hero_size">
 
-            <me.ecogaming.heartratemonitor.widget.PulseView
+            <me.egeeuzun.heartratemonitor.widget.PulseView
                 android:id="@+id/pulse"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
@@ -97,7 +97,7 @@
             android:textColor="?attr/colorOnSurfaceVariant"
             android:visibility="gone" />
 
-        <me.ecogaming.heartratemonitor.stress.StressBarView
+        <me.egeeuzun.heartratemonitor.stress.StressBarView
             android:id="@+id/bar_stress"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
