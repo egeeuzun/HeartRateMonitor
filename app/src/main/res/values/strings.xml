@@ -34,7 +34,7 @@
     <string name="stress_view">Stress</string>
     <string name="stress_idle">Sit still, relax and press the button to measure your stress</string>
     <string name="stress_measuring">Measuring for one minute. Keep your finger on the sensor, do not move or talk.</string>
-    <string name="stress_poor_signal">The signal was too weak or irregular. Cover the sensor with light, steady pressure and try again.</string>
+    <string name="stress_poor_signal">The signal was too weak or irregular. Cover the sensor with light, steady pressure and try again. Nothing was saved.</string>
     <string name="stress_no_data">Your phone does not give this app access to the raw sensor data required to measure stress.</string>
     <string name="stress_unsupported">Your phone does not offer a sensor that reports single heart beats, which is required to measure stress.</string>
     <string name="stress_disclaimer">This is a rough estimate based on heart rate variability, not a medical diagnosis. Results are not comparable to Samsung Health.</string>
@@ -53,7 +53,7 @@
     <string name="chart_unit_heart_rate">Heart rate (bpm)</string>
     <string name="chart_selection">%1$s: %2$d</string>
     <string name="chart_selection_range">%1$s: average %2$d (%3$d–%4$d)</string>
-    <string name="chart_description">Chart of the measurements listed below</string>
+    <string name="chart_description">Chart of the measurements in this period</string>
     <string name="stress_set_age">Set your age in the settings to compare with people like you.</string>
     <string name="settings_stress_summary">Heart rate variability declines with age. With your age group and sex, your stress is rated compared to typical values, also for past measurements.</string>
     <string name="settings_age">Age group</string>
@@ -82,4 +82,13 @@
     <string name="latest_time">Latest %1$s</string>
     <string name="daily_average">Daily avg.</string>
     <string name="stress_through_day">Stress through the day</string>
+    <string name="history_list">List</string>
+    <string name="history_charts">Charts</string>
+    <string name="history_empty">No measurements saved yet</string>
+    <string name="history_saving_off">Saving is turned off, so new measurements do not appear here.</string>
+    <string name="history_saving_turn_on">Turn on</string>
+    <string name="history_entry_stress">Stress: %1$s</string>
+    <string name="heart_rate_not_detected">No heart rate was detected, so nothing was saved. Try again and keep your finger on the sensor.</string>
+    <string name="saving_failed">The measurement could not be saved.</string>
+    <string name="history_entry_details" translatable="false">%1$s · %2$s</string>
 </resources>

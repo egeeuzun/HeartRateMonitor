@@ -8,9 +8,11 @@ import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
+import android.database.sqlite.SQLiteException
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuInflater
@@ -192,7 +194,7 @@ class HomeFragment : Fragment(), SensorEventListener {
         sensorManager.unregisterListener(this)
         binding.pulse.isMeasuring = false
         binding.textStatus.setText(
-            if (average > 0) R.string.heart_rate_result else R.string.text_heart_rate_idle
+            if (average > 0) R.string.heart_rate_result else R.string.heart_rate_not_detected
         )
         showHeartRate(average)
         binding.buttonMeasureHeartRate.setText(R.string.button_measure_heart_rate)
@@ -201,7 +203,12 @@ class HomeFragment : Fragment(), SensorEventListener {
         val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(requireContext())
         if (sharedPreferences.getBoolean("pref_save_history", true) && average > 0) {
             val entry = HeartRateHistoryEntry(date, average)
-            heartRateHistory.pushValue(entry)
+            try {
+                heartRateHistory.pushValue(entry)
+            } catch (e: SQLiteException) {
+                Log.e("HomeFragment", "Saving failed", e)
+                binding.textStatus.setText(R.string.saving_failed)
+            }
         }
     }
 

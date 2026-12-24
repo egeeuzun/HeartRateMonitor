@@ -12,7 +12,7 @@ class StressHistory(context: Context) {
         values.put("timestamp", entry.dateTime.time)
         values.put("rmssd", entry.rmssd)
         values.put("heartRate", entry.heartRate)
-        database.writableDatabase.use { it.insert("stressHistory", null, values) }
+        database.writableDatabase.use { it.insertOrThrow("stressHistory", null, values) }
         HistoryChanges.notifyChanged()
     }
 

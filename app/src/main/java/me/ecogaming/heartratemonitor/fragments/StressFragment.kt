@@ -3,9 +3,11 @@ package me.ecogaming.heartratemonitor.fragments
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
+import android.database.sqlite.SQLiteException
 import android.hardware.SensorManager
 import android.os.Bundle
 import android.os.CountDownTimer
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -195,12 +197,21 @@ class StressFragment : Fragment() {
         val history = stressHistory
         // Saving must also finish if the user leaves this screen, so it is not cancelled with the view
         requireActivity().lifecycleScope.launch {
+            var savingFailed = false
             val average = withContext(Dispatchers.IO) {
                 // Compare to earlier measurements only, so query before saving
                 val scores = history.queryList().map { StressCalculator.score(it.rmssd, norm) }
-                if (save) history.pushValue(entry)
+                if (save) {
+                    try {
+                        history.pushValue(entry)
+                    } catch (e: SQLiteException) {
+                        Log.e("StressFragment", "Saving failed", e)
+                        savingFailed = true
+                    }
+                }
                 if (scores.isEmpty()) null else scores.average().roundToInt()
             }
+            if (savingFailed) _binding?.textStressStatus?.setText(R.string.saving_failed)
             if (average != null) _binding?.let {
                 it.tileAverage.textTileValue.text = average.toString()
                 it.barStress.setScores(score, average, getString(R.string.your_average))

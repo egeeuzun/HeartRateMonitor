@@ -26,7 +26,7 @@
     <string name="stress_view">Stress</string>
     <string name="stress_idle">Ruhig sitzen, entspannen und Knopf drücken um Stress zu messen</string>
     <string name="stress_measuring">Messung dauert eine Minute. Finger auf dem Sensor lassen, nicht bewegen oder sprechen.</string>
-    <string name="stress_poor_signal">Das Signal war zu schwach oder unregelmäßig. Den Sensor mit leichtem, gleichmäßigem Druck abdecken und erneut versuchen.</string>
+    <string name="stress_poor_signal">Das Signal war zu schwach oder unregelmäßig. Den Sensor mit leichtem, gleichmäßigem Druck abdecken und erneut versuchen. Es wurde nichts gespeichert.</string>
     <string name="stress_no_data">Dieses Handy gibt der App keinen Zugriff auf die Sensor-Rohdaten, die für die Stressmessung nötig sind.</string>
     <string name="stress_unsupported">Dieses Handy hat keinen Sensor, der einzelne Herzschläge meldet. Dieser ist für die Stressmessung nötig.</string>
     <string name="stress_disclaimer">Dies ist eine grobe Schätzung anhand der Herzfrequenzvariabilität, keine medizinische Diagnose. Die Ergebnisse sind nicht mit Samsung Health vergleichbar.</string>
@@ -45,7 +45,7 @@
     <string name="chart_unit_heart_rate">Puls (bpm)</string>
     <string name="chart_selection">%1$s: %2$d</string>
     <string name="chart_selection_range">%1$s: Durchschnitt %2$d (%3$d–%4$d)</string>
-    <string name="chart_description">Diagramm der unten aufgelisteten Messungen</string>
+    <string name="chart_description">Diagramm der Messungen in diesem Zeitraum</string>
     <string name="stress_set_age">Gib in den Einstellungen dein Alter an, um dich mit ähnlichen Personen zu vergleichen.</string>
     <string name="settings_stress_summary">Die Herzfrequenzvariabilität sinkt mit dem Alter. Mit Altersgruppe und Geschlecht wird dein Stress im Vergleich zu typischen Werten bewertet, auch bei früheren Messungen.</string>
     <string name="settings_age">Altersgruppe</string>
@@ -74,4 +74,12 @@
     <string name="latest_time">Zuletzt %1$s</string>
     <string name="daily_average">Tages-Ø</string>
     <string name="stress_through_day">Stress im Tagesverlauf</string>
+    <string name="history_list">Liste</string>
+    <string name="history_charts">Diagramme</string>
+    <string name="history_empty">Noch keine Messungen gespeichert</string>
+    <string name="history_saving_off">Das Speichern ist ausgeschaltet, deshalb erscheinen neue Messungen hier nicht.</string>
+    <string name="history_saving_turn_on">Einschalten</string>
+    <string name="history_entry_stress">Stress: %1$s</string>
+    <string name="heart_rate_not_detected">Es wurde kein Puls erkannt und nichts gespeichert. Versuche es erneut und lass den Finger auf dem Sensor.</string>
+    <string name="saving_failed">Die Messung konnte nicht gespeichert werden.</string>
 </resources>

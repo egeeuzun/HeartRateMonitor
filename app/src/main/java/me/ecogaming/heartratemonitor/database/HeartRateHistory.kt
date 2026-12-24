@@ -16,7 +16,7 @@ class HeartRateHistory(context: Context) {
         val values = ContentValues()
         values.put("dateTime", heartRateHistoryEntry.getDateTimeString())
         values.put("heartRateValue", heartRateHistoryEntry.heartRateValue)
-        db.insert("heartRateHistory", null, values)
+        db.insertOrThrow("heartRateHistory", null, values)
         db.close()
         HistoryChanges.notifyChanged()
     }
