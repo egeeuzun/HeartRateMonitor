@@ -85,8 +85,6 @@
     <string name="history_empty">No measurements saved yet</string>
     <string name="history_saving_off">Saving is turned off, so new measurements do not appear here.</string>
     <string name="history_saving_turn_on">Turn on</string>
-    <string name="history_entry_stress">Stress: %1$s</string>
     <string name="heart_rate_not_detected">No heart rate was detected, so nothing was saved. Try again and keep your finger on the sensor.</string>
     <string name="saving_failed">The measurement could not be saved.</string>
-    <string name="history_entry_details" translatable="false">%1$s · %2$s</string>
 </resources>

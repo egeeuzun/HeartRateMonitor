@@ -31,10 +31,9 @@ import me.ecogaming.heartratemonitor.databinding.FragmentHistoryBinding
 import me.ecogaming.heartratemonitor.history.HistoryListAdapter
 import me.ecogaming.heartratemonitor.history.HistoryRow
 import me.ecogaming.heartratemonitor.stress.StressCalculator
-import me.ecogaming.heartratemonitor.stress.StressLevel
 import me.ecogaming.heartratemonitor.stress.StressNorm
 
-/** Lists every saved measurement, newest first. The cards above open the charts of one type. */
+/** Lists every saved measurement, newest first. Pressing one opens the charts of its type. */
 class HistoryFragment : Fragment() {
 
     private var _binding: FragmentHistoryBinding? = null
@@ -45,7 +44,7 @@ class HistoryFragment : Fragment() {
 
     private lateinit var heartRateHistory: HeartRateHistory
     private lateinit var stressHistory: StressHistory
-    private val adapter = HistoryListAdapter()
+    private val adapter = HistoryListAdapter { showCharts(it.score != null) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -90,11 +89,6 @@ class HistoryFragment : Fragment() {
         binding.listHistory.adapter = adapter
         binding.listHistory.itemAnimator = null
 
-        binding.cardHeartRate.textCardTitle.setText(R.string.heart_rate)
-        binding.cardStress.textCardTitle.setText(R.string.stress_view)
-        binding.cardHeartRate.root.setOnClickListener { showCharts(false) }
-        binding.cardStress.root.setOnClickListener { showCharts(true) }
-
         val preferences = PreferenceManager.getDefaultSharedPreferences(requireContext())
         binding.cardSavingOff.isVisible = !preferences.getBoolean("pref_save_history", true)
         binding.buttonSavingOn.setOnClickListener {
@@ -126,21 +120,13 @@ class HistoryFragment : Fragment() {
             )
         }
         adapter.setRows(rows)
-        // The newest entry of each type
-        val entries = rows.filterIsInstance<HistoryRow.Entry>()
-        val heartRate = entries.firstOrNull { it.score == null }?.heartRate
-        val score = entries.firstNotNullOfOrNull { it.score }
-        binding.cardHeartRate.textCardValue.text =
-            if (heartRate == null) "–" else getString(R.string.text_heart_rate, heartRate.toString())
-        binding.cardStress.textCardValue.text =
-            if (score == null) "–" else getString(StressLevel.of(score).label)
         binding.listHistory.scrollToPosition(0)
         binding.textEmpty.isVisible = rows.isEmpty()
     }
 
     private fun showCharts(stress: Boolean) {
         val navController = findNavController()
-        // Both cards may be pressed at the same time
+        // Two entries may be pressed at the same time
         if (navController.currentDestination?.id != R.id.historyFragment) return
         navController.navigate(
             R.id.action_historyFragment_to_historyChartsFragment,

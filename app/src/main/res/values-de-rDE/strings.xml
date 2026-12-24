@@ -77,7 +77,6 @@
     <string name="history_empty">Noch keine Messungen gespeichert</string>
     <string name="history_saving_off">Das Speichern ist ausgeschaltet, deshalb erscheinen neue Messungen hier nicht.</string>
     <string name="history_saving_turn_on">Einschalten</string>
-    <string name="history_entry_stress">Stress: %1$s</string>
     <string name="heart_rate_not_detected">Es wurde kein Puls erkannt und nichts gespeichert. Versuche es erneut und lass den Finger auf dem Sensor.</string>
     <string name="saving_failed">Die Messung konnte nicht gespeichert werden.</string>
 </resources>
