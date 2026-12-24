@@ -13,6 +13,7 @@ class StressHistory(context: Context) {
         values.put("rmssd", entry.rmssd)
         values.put("heartRate", entry.heartRate)
         database.writableDatabase.use { it.insert("stressHistory", null, values) }
+        HistoryChanges.notifyChanged()
     }
 
     /** Returns the newest entries first. */
@@ -31,5 +32,6 @@ class StressHistory(context: Context) {
 
     fun clearList() {
         database.writableDatabase.use { it.delete("stressHistory", null, null) }
+        HistoryChanges.notifyChanged()
     }
 }

@@ -31,11 +31,13 @@ import androidx.preference.PreferenceManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.transition.MaterialFadeThrough
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import me.ecogaming.heartratemonitor.R
 import me.ecogaming.heartratemonitor.database.HeartRateHistory
 import me.ecogaming.heartratemonitor.database.HeartRateHistoryEntry
+import me.ecogaming.heartratemonitor.database.HistoryChanges
 import me.ecogaming.heartratemonitor.database.StressHistory
 import me.ecogaming.heartratemonitor.databinding.FragmentHomeBinding
 import me.ecogaming.heartratemonitor.stress.StressCalculator
@@ -200,7 +202,6 @@ class HomeFragment : Fragment(), SensorEventListener {
         if (sharedPreferences.getBoolean("pref_save_history", true) && average > 0) {
             val entry = HeartRateHistoryEntry(date, average)
             heartRateHistory.pushValue(entry)
-            showLatest()
         }
     }
 
@@ -213,18 +214,20 @@ class HomeFragment : Fragment(), SensorEventListener {
         binding.textHeroCaption.setText(R.string.unit_bpm)
     }
 
-    /** The view has to exist, because the values are loaded in the background. */
+    /** Keeps the latest values up to date. The view has to exist, because they are loaded in the background. */
     private fun showLatest() {
         val norm = StressNorm.of(PreferenceManager.getDefaultSharedPreferences(requireContext()))
         val stressHistory = StressHistory(requireContext())
         viewLifecycleOwner.lifecycleScope.launch {
-            val (heartRate, stress) = withContext(Dispatchers.IO) {
-                heartRateHistory.queryList(1).firstOrNull()?.heartRateValue to
-                        stressHistory.queryList(1).firstOrNull()?.let { StressCalculator.score(it.rmssd, norm) }
+            HistoryChanges.version.collectLatest {
+                val (heartRate, stress) = withContext(Dispatchers.IO) {
+                    heartRateHistory.queryList(1).firstOrNull()?.heartRateValue to
+                            stressHistory.queryList(1).firstOrNull()?.let { StressCalculator.score(it.rmssd, norm) }
+                }
+                binding.groupLatest.isVisible = heartRate != null || stress != null
+                binding.tileHeartRate.textTileValue.text = heartRate?.toString() ?: "–"
+                binding.tileStress.textTileValue.text = stress?.toString() ?: "–"
             }
-            binding.groupLatest.isVisible = heartRate != null || stress != null
-            binding.tileHeartRate.textTileValue.text = heartRate?.toString() ?: "–"
-            binding.tileStress.textTileValue.text = stress?.toString() ?: "–"
         }
     }
 

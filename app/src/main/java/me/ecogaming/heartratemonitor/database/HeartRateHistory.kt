@@ -18,6 +18,7 @@ class HeartRateHistory(context: Context) {
         values.put("heartRateValue", heartRateHistoryEntry.heartRateValue)
         db.insert("heartRateHistory", null, values)
         db.close()
+        HistoryChanges.notifyChanged()
     }
 
     @SuppressLint("Range")
@@ -43,5 +44,6 @@ class HeartRateHistory(context: Context) {
         val db = database.writableDatabase
         // there may very well be a better way of doing this but it seems to work fine
         db.delete("heartRateHistory", null, null)
+        HistoryChanges.notifyChanged()
     }
 }

@@ -47,13 +47,14 @@ class DayStripAdapter(
         notifyDataSetChanged()
     }
 
-    fun select(position: Int) {
+    /** Marks the day starting at this time, or none if it is not in the list. */
+    fun select(start: Long) {
         val previous = selectedPosition
+        val position = days.indexOfFirst { it.start == start }
         if (position == previous) return
         selectedPosition = position
-        notifyItemChanged(previous)
-        notifyItemChanged(position)
-        onDaySelected(days[position])
+        if (previous != RecyclerView.NO_POSITION) notifyItemChanged(previous)
+        if (position != RecyclerView.NO_POSITION) notifyItemChanged(position)
     }
 
     override fun getItemCount() = days.size
@@ -63,7 +64,9 @@ class DayStripAdapter(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): DayHolder {
         val holder = DayHolder(DayView(parent.context))
         holder.view.setOnClickListener {
-            if (holder.bindingAdapterPosition != RecyclerView.NO_POSITION) select(holder.bindingAdapterPosition)
+            if (holder.bindingAdapterPosition != RecyclerView.NO_POSITION) {
+                onDaySelected(days[holder.bindingAdapterPosition])
+            }
         }
         return holder
     }

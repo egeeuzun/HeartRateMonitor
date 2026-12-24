@@ -28,6 +28,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import me.ecogaming.heartratemonitor.R
 import me.ecogaming.heartratemonitor.database.HeartRateHistory
+import me.ecogaming.heartratemonitor.database.HistoryChanges
 import me.ecogaming.heartratemonitor.database.StressHistory
 import me.ecogaming.heartratemonitor.databinding.FragmentHistoryBinding
 import me.ecogaming.heartratemonitor.databinding.ViewHistoryHeaderBinding
@@ -62,6 +63,8 @@ class HistoryFragment : Fragment() {
     private lateinit var entryAdapter: MeasurementAdapter
 
     private var showStress = true
+    /** Until the user chooses a type, the one which was measured last is shown. */
+    private var typeChosen = false
     private var range = HistoryRange.DAY
     private var loading: Job? = null
     private var measurements = emptyList<Measurement>()
@@ -73,6 +76,7 @@ class HistoryFragment : Fragment() {
         exitTransition = MaterialFadeThrough()
         if (savedInstanceState != null) {
             showStress = savedInstanceState.getBoolean(STATE_SHOW_STRESS)
+            typeChosen = savedInstanceState.getBoolean(STATE_TYPE_CHOSEN)
             range = HistoryRange.values()[savedInstanceState.getInt(STATE_RANGE)]
         }
     }
@@ -80,6 +84,7 @@ class HistoryFragment : Fragment() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putBoolean(STATE_SHOW_STRESS, showStress)
+        outState.putBoolean(STATE_TYPE_CHOSEN, typeChosen)
         outState.putInt(STATE_RANGE, range.ordinal)
     }
 
@@ -142,8 +147,11 @@ class HistoryFragment : Fragment() {
             }
         )
         header.toggleType.addOnButtonCheckedListener { _, checkedId, isChecked ->
-            if (isChecked) {
-                showStress = checkedId == R.id.button_type_stress
+            val stressChecked = checkedId == R.id.button_type_stress
+            // Nothing to do if the type was set by loadMeasurements
+            if (isChecked && stressChecked != showStress) {
+                showStress = stressChecked
+                typeChosen = true
                 loadMeasurements()
             }
         }
@@ -165,7 +173,10 @@ class HistoryFragment : Fragment() {
         header.chartHistory.onPointSelected = { showSelection(it) }
 
         showPeriod(HistoryPeriod.containing(range, System.currentTimeMillis()))
-        loadMeasurements()
+        // This also loads the measurements for the first time
+        viewLifecycleOwner.lifecycleScope.launch {
+            HistoryChanges.version.collect { loadMeasurements() }
+        }
     }
 
     override fun onDestroyView() {
@@ -175,9 +186,13 @@ class HistoryFragment : Fragment() {
 
     private fun loadMeasurements() {
         val norm = StressNorm.of(PreferenceManager.getDefaultSharedPreferences(requireContext()))
-        val loadStress = showStress
         loading?.cancel()
         loading = viewLifecycleOwner.lifecycleScope.launch {
+            if (!typeChosen) {
+                showStress = withContext(Dispatchers.IO) { isStressLatest() }
+                header.toggleType.check(if (showStress) R.id.button_type_stress else R.id.button_type_heart_rate)
+            }
+            val loadStress = showStress
             val now = System.currentTimeMillis()
             val (loaded, days) = withContext(Dispatchers.IO) {
                 val loaded = if (loadStress) {
@@ -197,6 +212,12 @@ class HistoryFragment : Fragment() {
         }
     }
 
+    private fun isStressLatest(): Boolean {
+        val heartRate = heartRateHistory.queryList(1).firstOrNull() ?: return true
+        val stress = stressHistory.queryList(1).firstOrNull() ?: return false
+        return stress.dateTime >= heartRate.dateTime
+    }
+
     private fun showPeriod(newPeriod: HistoryPeriod) {
         period = newPeriod
         val entries = measurements.filter { it.time in period }
@@ -204,6 +225,7 @@ class HistoryFragment : Fragment() {
         val average = if (values.isEmpty()) null else values.average().roundToInt()
         val isDay = period.range == HistoryRange.DAY
 
+        if (isDay) dayAdapter.select(period.startTime)
         header.listDays.isVisible = isDay
         header.groupPeriod.isVisible = !isDay
         header.textPeriod.text = periodTitle()
@@ -329,7 +351,6 @@ class HistoryFragment : Fragment() {
             .setPositiveButton(R.string.clear_history) { _, _ ->
                 heartRateHistory.clearList()
                 stressHistory.clearList()
-                loadMeasurements()
             }
             .setNegativeButton(R.string.cancel, null)
             .show()
@@ -337,6 +358,7 @@ class HistoryFragment : Fragment() {
 
     companion object {
         private const val STATE_SHOW_STRESS = "show_stress"
+        private const val STATE_TYPE_CHOSEN = "type_chosen"
         private const val STATE_RANGE = "range"
     }
 }
